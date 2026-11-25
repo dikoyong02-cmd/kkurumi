@@ -1,0 +1,63 @@
+:root .language-control {
+  position: relative;
+  height: 34px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  margin-left: 4px;
+  padding: 0 7px;
+  border: 1px solid var(--retro-edge);
+  border-radius: 9px;
+  color: var(--retro-text);
+  background: var(--retro-face);
+  font-size: 9px;
+}
+:root .language-control select {
+  max-width: 96px;
+  min-height: 24px;
+  padding: 0 3px;
+  border: 0;
+  border-radius: 0;
+  color: var(--retro-text);
+  background: var(--retro-input);
+  font-size: 9px;
+  cursor: pointer;
+}
+:root.dark .language-control {
+  border-color: var(--retro-hi) var(--retro-shadow) var(--retro-shadow)
+    var(--retro-hi);
+  color: var(--retro-text);
+  background: var(--retro-face);
+}
+:root.dark .language-control select {
+  color: var(--retro-text);
+  background: var(--retro-input);
+}
+@media (max-width: 900px) {
+  :root .production-open-action span {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  :root .header-actions {
+    min-width: 0;
+    max-width: calc(100vw - 148px);
+    flex: 0 1 auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  :root .header-actions::-webkit-scrollbar {
+    display: none;
+  }
+  :root .language-control {
+    height: 31px;
+    margin-left: 2px;
+    padding: 0 4px;
+  }
+  :root .language-control select {
+    max-width: 78px;
+  }
+}

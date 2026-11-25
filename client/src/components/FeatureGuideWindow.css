@@ -1,0 +1,188 @@
+:root .feature-guide-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background: rgba(8, 22, 45, 0.58);
+  backdrop-filter: blur(2px);
+}
+:root .feature-guide-window {
+  width: min(1040px, calc(100vw - 28px));
+  max-height: min(880px, calc(100dvh - 28px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 3px solid;
+  border-color: var(--retro-hi) var(--retro-shadow) var(--retro-shadow)
+    var(--retro-hi);
+  color: var(--retro-text);
+  background: var(--retro-surface);
+  box-shadow: 9px 11px 0 rgba(0, 0, 0, 0.38);
+  font-family:
+    Tahoma, "MS Sans Serif", "Nanum Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 11px;
+  animation: retro-window-in 0.18s ease-out both;
+}
+:root .feature-guide-titlebar {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  color: #fff;
+  background: linear-gradient(
+    90deg,
+    var(--retro-title),
+    var(--retro-title-light)
+  );
+}
+:root .feature-guide-app-icon {
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.16);
+}
+:root .feature-guide-title-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+:root .feature-guide-title-copy strong {
+  font-size: 12px;
+}
+:root .feature-guide-title-copy span {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 9px;
+}
+:root .feature-guide-body {
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+  background: var(--retro-panel);
+}
+:root .feature-guide-intro {
+  margin: 0 0 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--retro-edge);
+  color: var(--retro-text);
+  background: var(--retro-surface);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+:root .feature-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 9px;
+}
+:root .feature-guide-card {
+  min-width: 0;
+  padding: 10px;
+  border: 2px groove var(--retro-edge);
+  background: var(--retro-surface);
+}
+:root .feature-guide-card-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+:root .feature-guide-icon {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--retro-edge);
+  color: var(--retro-title);
+  background: var(--retro-panel);
+}
+:root .feature-guide-card-heading > div {
+  min-width: 0;
+}
+:root .feature-guide-card h2 {
+  margin: 0 0 3px;
+  color: var(--retro-title);
+  font-size: 11px;
+}
+:root .feature-guide-card-heading small {
+  color: var(--retro-muted);
+  font-size: 9px;
+  line-height: 1.4;
+}
+:root .feature-guide-purpose {
+  margin: 0 0 7px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+:root .feature-guide-card ol {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 19px;
+  line-height: 1.55;
+}
+:root .feature-guide-card li {
+  padding-left: 2px;
+}
+:root .feature-guide-storage-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 9px 11px;
+  border: 1px dashed var(--retro-edge);
+  color: var(--retro-muted);
+  background: var(--retro-face);
+}
+:root .feature-guide-storage-note svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--retro-title);
+}
+:root .feature-guide-storage-note p {
+  margin: 0;
+  line-height: 1.55;
+}
+:root .feature-guide-footer {
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border-top: 1px solid var(--retro-edge);
+  color: var(--retro-muted);
+  background: var(--retro-face);
+  font-size: 9px;
+}
+:root .feature-guide-footer .classic-button {
+  flex: 0 0 auto;
+}
+@media (max-width: 700px) {
+  :root .feature-guide-backdrop {
+    padding: 8px;
+  }
+  :root .feature-guide-window {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  :root .feature-guide-body {
+    padding: 8px;
+  }
+  :root .feature-guide-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .feature-guide-footer {
+    align-items: flex-start;
+    font-size: 9px;
+  }
+}
