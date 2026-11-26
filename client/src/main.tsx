@@ -48,6 +48,14 @@ const trpcClient = trpc.createClient({
 
 const root = createRoot(document.getElementById("root")!);
 
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    void navigator.serviceWorker.register("/sw.js").catch(error => {
+      console.warn("[PWA] 서비스 워커를 등록하지 못했어요.", error);
+    });
+  });
+}
+
 function renderApp() {
   root.render(
     <trpc.Provider client={trpcClient} queryClient={queryClient}>
