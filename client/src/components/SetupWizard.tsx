@@ -16,6 +16,8 @@ import {
   createId,
 } from "@/lib/worldbuilding-storage";
 
+const MASCOT_IMAGE = "/manus-storage/async-images/SG61sh8mqLKRpdyrVrDqJZ/image-1.webp";
+
 const GENRES = [
   "액션",
   "일상",
@@ -137,7 +139,7 @@ export default function SetupWizard({
       </div>
       <div className="setup-heading">
         <div className="seed-emblem">
-          <Sparkles size={22} strokeWidth={1.7} />
+          <img className="worldseed-mascot" src={MASCOT_IMAGE} alt="월드시드 마스코트" />
         </div>
         <p className="eyebrow">작은 씨앗에서 시작해요</p>
         <h1>
