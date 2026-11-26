@@ -1,0 +1,726 @@
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;800;900&display=swap');
+
+/* =====================================================================
+   theme-pop.css — "2D 팝 스티커" 디자인
+   - 굵은 외곽선 + 딱딱한(번지지 않는) 그림자, 둥근 모서리
+   - 다채로운 팔레트: 어두운 붉은색 / 흰색 섞은 노랑 / 하늘 / 연두 / 분홍 / 주황
+   - 굵은 폰트, 글자색은 어둡고 흐린 푸른색
+   기존 index.css(레트로 Y2K)를 덮어쓰는 파일입니다. main.tsx 에서
+   index.css 다음에 import 하고, 이 import 한 줄만 지우면 원래 디자인으로 돌아갑니다.
+   ===================================================================== */
+
+:root {
+  --pop-font-body: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --pop-font-display: 'Jua', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+
+  --pop-ink: #3d4f73;        /* 글자: 어둡고 흐린 푸른색 */
+  --pop-ink-soft: #52668c;
+  --pop-line: #34436a;       /* 외곽선 */
+
+  --pop-bg: #f8e7a8;         /* 흰색 섞은 노랑 */
+  --pop-cream: #fff1c9;
+  --pop-butter: #ffe39a;
+  --pop-red-d: #8f3b3b;      /* 어두운 붉은색 */
+  --pop-brick: #b4544a;
+  --pop-sky: #bfe3f2;
+  --pop-sky-d: #5f93b8;
+  --pop-pink: #f6c4bd;
+  --pop-lime: #cfe3a2;
+  --pop-orange: #fbc98e;
+
+  --retro-desktop: #f8e7a8;
+  --retro-surface: #fff6dc;
+  --retro-face: #ffe9ad;
+  --retro-panel: #fffdf3;
+  --retro-text: #3d4f73;
+  --retro-muted: #5a6c92;
+  --retro-hi: #34436a;
+  --retro-edge: #4b5b82;
+  --retro-shadow: #34436a;
+  --retro-title: #8f3b3b;
+  --retro-title-light: #c0594b;
+  --retro-selected: #44729f;
+  --retro-selected-text: #ffffff;
+  --retro-input: #fffdf6;
+
+  color: var(--pop-ink);
+  background: var(--pop-bg);
+}
+
+:root.dark {
+  --pop-ink: #e4eaf8;
+  --pop-ink-soft: #c5d0ea;
+  --pop-line: #0f1024;
+
+  --pop-bg: #2a2a45;
+  --pop-cream: #4b4a73;
+  --pop-butter: #5d5a8c;
+  --pop-sky: #3f5f7e;
+  --pop-pink: #8a4d58;
+  --pop-lime: #5d7a47;
+  --pop-orange: #99683a;
+
+  --retro-desktop: #2a2a45;
+  --retro-surface: #3a3a5c;
+  --retro-face: #4b4a73;
+  --retro-panel: #2f2f4c;
+  --retro-text: #e4eaf8;
+  --retro-muted: #b9c4e0;
+  --retro-hi: #0f1024;
+  --retro-edge: #6f77a6;
+  --retro-shadow: #0f1024;
+  --retro-title: #8f3b3b;
+  --retro-title-light: #b4544a;
+  --retro-selected: #8ab8d9;
+  --retro-selected-text: #1d2a47;
+  --retro-input: #24243d;
+}
+
+/* ===== AUTO-GENERATED overrides (see gen_pop.py) ===== */
+.brand-copy span { font-size: 12.5px; }
+.icon-button { color: var(--pop-ink-soft); }
+.new-chat-button { font-size: 14.5px; }
+.new-chat-shortcut { font-size: 12.5px; }
+.sidebar-section-title { font-size: 12.5px; }
+.chat-count { font-size: 12.5px; color: var(--pop-ink-soft); }
+.chat-item-copy strong { font-size: 13.5px; color: var(--pop-ink-soft); }
+.chat-item-copy small { font-size: 12px; }
+.sidebar-empty p { font-size: 12.5px; }
+.local-storage-badge { font-size: 12.5px; color: var(--pop-ink-soft); }
+.sidebar-bottom p { font-size: 12px; }
+.sidebar-version { font-size: 11px; }
+.breadcrumb { font-size: 12.5px; }
+.breadcrumb strong { font-size: 13.5px; color: var(--pop-ink-soft); }
+.header-action { font-size: 12.5px; color: var(--pop-ink-soft); }
+.level-control { font-size: 12px; }
+.level-control select { font-size: 12.5px; }
+.storage-warning { font-size: 13.5px; }
+.eyebrow { font-size: 11px; }
+.conversation-meta { font-size: 12px; }
+.conversation-meta i { background: var(--pop-butter); }
+.day-divider { font-size: 12px; }
+.message-meta { font-size: 12px; }
+.message-meta span { color: var(--pop-ink-soft); }
+.message-meta time { font-size: 11px; }
+.message-bubble { font-size: 13.5px; }
+.assistant-bubble { color: var(--pop-ink-soft); }
+.markdown-content h3 { font-size: 13.5px; }
+.markdown-content blockquote { color: var(--pop-ink-soft); }
+.message-copy { font-size: 11px; }
+.suggestion-heading { font-size: 12px; }
+.suggestion-chip { font-size: 12px; color: var(--pop-ink-soft); }
+.thinking-bubble { font-size: 12px; }
+.composer textarea { font-size: 13.5px; }
+.composer-hint { font-size: 11px; }
+kbd { font-size: 11px; }
+.lore-banner-heading { font-size: 12.5px; }
+.lore-banner-body p { font-size: 12.5px; color: var(--pop-ink-soft); }
+.lore-tag { font-size: 11px; }
+.involvement-tag { background: var(--pop-cream); color: var(--pop-ink); }
+.setup-lede { font-size: 13.5px; }
+.progress-dot { font-size: 12px; }
+.progress-caption { font-size: 11px; }
+.section-kicker { font-size: 11px; }
+.setup-prompt { font-size: 12.5px; color: var(--pop-ink-soft); }
+.start-choice strong { font-size: 12.5px; color: var(--pop-ink-soft); }
+.start-choice small { font-size: 11px; }
+.field-label { font-size: 12px; color: var(--pop-ink-soft); }
+.field-label > span { font-size: 11px; }
+.text-field { font-size: 12.5px; }
+.genre-chip { font-size: 12px; color: var(--pop-ink-soft); }
+.field-hint { font-size: 11px; }
+.field-hint strong { color: var(--pop-ink-soft); }
+.tone-tip strong { font-size: 12px; }
+.tone-tip p { font-size: 11px; }
+.privacy-note { font-size: 11px; }
+.primary-button { font-size: 12.5px; }
+.quiet-button { font-size: 12px; }
+.option-index { font-size: 12px; }
+.option-copy strong { font-size: 13.5px; }
+.option-copy small { font-size: 11px; }
+.boundary-note p { font-size: 11px; }
+.setup-footer { font-size: 11px; }
+:root .existing-level-picker .participation-option { border-radius: 11px; }
+.no-chat-state p { font-size: 13.5px; }
+.theme-toggle { font-size: 12.5px; color: var(--pop-ink-soft); }
+:root .sidebar, :root .workspace { border-color: var(--pop-line); border-radius: 16px; box-shadow: 5px 6px 0 var(--pop-line); }
+:root .brand-mark { border-radius: 11px; background: var(--pop-cream); color: var(--pop-ink); }
+:root .brand-copy span { font-size: 11px; }
+:root .new-chat-button, :root .theme-toggle, :root .favorites-filter-toggle, :root .classic-button { border-color: var(--pop-line); border-radius: 11px; box-shadow: 0 3px 0 var(--pop-line); }
+:root .new-chat-button { font-size: 12.5px; }
+:root .new-chat-button:hover, :root .theme-toggle:hover, :root .favorites-filter-toggle:hover, :root .classic-button:hover { background: var(--pop-cream); }
+:root .new-chat-shortcut { font-size: 11px; }
+:root .sidebar-section-title { font-size: 12px; }
+:root .favorites-filter-toggle { font-size: 11px; }
+:root .favorites-filter-toggle.active { border-style: solid; box-shadow: 0 3px 0 var(--pop-line); }
+:root .chat-count { border-radius: 11px; }
+:root .chat-list-item { border-radius: 11px; }
+:root .chat-list-item:hover { background: var(--pop-butter); }
+:root .chat-list-item.active { border-color: var(--pop-line); }
+:root .chat-item-icon { border-radius: 11px; color: var(--pop-ink); }
+:root .chat-list-item.active .chat-item-icon { background: var(--pop-cream); color: var(--pop-ink); }
+:root .chat-item-copy strong { font-size: 12.5px; }
+:root .chat-item-copy small { font-size: 11px; }
+:root .chat-favorite, :root .chat-delete { border-radius: 11px; color: var(--pop-ink-soft); }
+:root .chat-favorite:hover, :root .chat-delete:hover { border-color: var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); color: var(--pop-ink); }
+:root .chat-favorite.is-favorite { color: var(--pop-ink); }
+:root .sidebar-empty p { font-size: 12px; }
+:root .theme-toggle { font-size: 12px; }
+:root .local-storage-badge { font-size: 12px; }
+:root .sidebar-bottom p { font-size: 11px; }
+:root .sidebar-version { font-size: 10px; }
+:root .workspace-header { border-radius: 16px; }
+:root .breadcrumb { font-size: 12px; }
+:root .breadcrumb strong { font-size: 12.5px; }
+:root .header-action, :root .level-control { border-color: var(--pop-line); border-radius: 11px; font-size: 12px; box-shadow: 0 3px 0 var(--pop-line); }
+:root .header-action:hover:not(:disabled) { border-color: var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); background: var(--pop-cream); color: var(--pop-ink); }
+:root .level-control select { font-size: 12px; }
+:root .icon-button { border-radius: 11px; }
+:root .icon-button:hover { color: var(--pop-ink); }
+:root .conversation-title-group h1 { color: var(--pop-ink); }
+:root .eyebrow { color: var(--pop-ink); }
+:root .tiny-leaf, :root .top-seed-decoration { color: var(--pop-ink); }
+:root .seed-orbit { border-color: var(--pop-line); }
+:root .orbit-two { border-color: var(--pop-line); }
+:root .seed-core { border-radius: 11px; border-color: var(--pop-line); background: var(--pop-cream); }
+:root .assistant-avatar { border-radius: 11px; color: var(--pop-ink); }
+:root .message-bubble { border-radius: 11px; }
+:root .user-bubble { border-radius: 11px; border: 1px solid var(--pop-line); background: var(--pop-cream); color: var(--pop-ink); }
+:root .thinking-bubble { border-radius: 11px; }
+:root .composer { border: 2px solid var(--pop-line); border-radius: 11px; box-shadow: 0 3px 0 var(--pop-line); }
+:root .send-button { border: 2px solid var(--pop-line); border-radius: 11px; box-shadow: 0 3px 0 var(--pop-line); background: linear-gradient(var(--pop-sky-d),var(--pop-brick)); }
+:root .send-button:hover:not(:disabled) { background: linear-gradient(var(--pop-sky-d),var(--pop-brick)); }
+:root kbd { border-radius: 11px; }
+:root .lore-banner { border: 2px solid var(--pop-line); border-radius: 16px; box-shadow: 5px 6px 0 var(--pop-line); }
+:root .lore-banner-icon { border-radius: 16px; background: var(--pop-cream); color: var(--pop-ink); }
+:root .lore-tag { border-radius: 11px; background: var(--pop-cream); color: var(--pop-ink); }
+:root .involvement-tag { background: var(--pop-cream); color: var(--pop-ink); }
+:root .setup-heading h1 { color: var(--pop-ink); }
+:root .setup-heading h1 em { color: var(--pop-ink); }
+:root .seed-emblem { border: 2px solid var(--pop-line); border-radius: 11px; box-shadow: 0 3px 0 var(--pop-line); background: var(--pop-cream); color: var(--pop-ink); }
+:root .setup-card { border: 2px solid var(--pop-line); border-radius: 16px; box-shadow: 5px 6px 0 var(--pop-line); }
+:root .start-choice, :root .participation-option, :root .genre-chip, :root .text-field { border-radius: 11px; }
+:root .start-choice, :root .participation-option { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .start-choice.selected, :root .participation-option.selected { border-style: solid; box-shadow: 0 3px 0 var(--pop-line); background: var(--pop-cream); }
+:root .choice-icon { border-radius: 11px; background: var(--pop-cream); color: var(--pop-ink); }
+:root .text-field { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .genre-chip { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .genre-chip.chosen { border-style: solid; box-shadow: 0 3px 0 var(--pop-line); background: var(--pop-cream); color: var(--pop-ink); }
+:root .tone-tip { border-radius: 11px; }
+:root .primary-button { border: 2px solid var(--pop-line); border-radius: 11px; box-shadow: 0 3px 0 var(--pop-line); background: linear-gradient(var(--pop-sky-d),var(--pop-brick)); }
+:root .primary-button:hover:not(:disabled) { border-color: var(--pop-line); background: linear-gradient(var(--pop-sky-d),var(--pop-brick)); }
+:root .quiet-button { border-radius: 11px; }
+:root .boundary-note { border-radius: 11px; border: 1px solid var(--pop-line); }
+:root .progress-dot, :root .progress-dot.active, :root .progress-dot.complete { border-radius: 11px; }
+:root .no-chat-state h1 { color: var(--pop-ink); }
+.classic-button { font-size: 12px; }
+.mindmap-window { border-color: var(--pop-line); box-shadow: 5px 6px 0 var(--pop-line); }
+.mindmap-app-icon { background: var(--pop-cream); color: var(--pop-ink); }
+.mindmap-title-copy strong { font-size: 12.5px; }
+.mindmap-title-copy span { font-size: 11px; }
+.retro-window-close { border: 2px solid var(--pop-line); border-radius: 16px; box-shadow: 5px 6px 0 var(--pop-line); }
+.retro-window-close:active { border-style: solid; box-shadow: 5px 6px 0 var(--pop-line); }
+.mindmap-toolbar-copy strong { font-size: 12px; }
+.mindmap-toolbar-copy small, .mindmap-window-footer > span { font-size: 11px; }
+.mindmap-auto-toggle { font-size: 12px; }
+.toggle-track { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+.toggle-thumb { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+.mindmap-auto-toggle.is-on .toggle-thumb { background: var(--pop-sky-d); }
+.mindmap-root-node { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); background: linear-gradient(100deg,var(--pop-cream),var(--pop-cream)); color: var(--pop-ink); }
+.mindmap-root-sprout { border: 1px solid var(--pop-line); background: var(--pop-cream); color: var(--pop-ink); }
+.mindmap-root-node small { font-size: 10px; color: var(--pop-ink); }
+.mindmap-root-node strong { font-size: 14.5px; }
+.mindmap-connector { background: var(--pop-sky-d); }
+.mindmap-branches::before { border-top: 2px solid var(--pop-line); }
+.mindmap-branch::before { border-left: 2px solid var(--pop-line); }
+.mindmap-branch-icon { border: 1px solid var(--pop-line); background: var(--pop-cream); color: var(--pop-ink); }
+.mindmap-branch-heading strong { font-size: 12px; color: var(--pop-ink); }
+.mindmap-branch-heading small { font-size: 11px; }
+.mindmap-branch li { font-size: 12px; }
+.mindmap-branch li::marker { color: var(--pop-ink); }
+.mindmap-paused-icon { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); color: var(--pop-ink); }
+.mindmap-paused-state strong { font-size: 14.5px; }
+.mindmap-paused-state p { font-size: 12px; }
+:root.dark .sidebar, :root.dark .workspace, :root.dark .setup-card, :root.dark .mindmap-window, :root.dark .mindmap-branch { border-color: var(--pop-line); box-shadow: 5px 6px 0 var(--pop-line); }
+:root.dark .new-chat-button, :root.dark .theme-toggle, :root.dark .favorites-filter-toggle, :root.dark .classic-button, :root.dark .header-action, :root.dark .level-control, :root.dark .start-choice, :root.dark .participation-option, :root.dark .genre-chip, :root.dark .mindmap-toolbar, :root.dark .mindmap-window-footer, :root.dark .mindmap-branch-heading { border-color: var(--pop-line); box-shadow: 5px 6px 0 var(--pop-line); }
+:root.dark .chat-count, :root.dark .mindmap-branch { border-color: var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root.dark .chat-item-icon, :root.dark .mindmap-branch-icon, :root.dark .mindmap-paused-icon { border-color: var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root.dark .composer { border-color: var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root.dark .text-field { border-color: var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root.dark .start-choice.selected, :root.dark .participation-option.selected, :root.dark .genre-chip.chosen { border-color: var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root.dark .mindmap-root-node { border-color: var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .app-frame :is(
+  .brand-copy span,
+  .new-chat-shortcut,
+  .favorites-filter-toggle,
+  .chat-item-copy small,
+  .message-meta time,
+  .message-copy,
+  .composer-hint,
+  kbd,
+  .lore-tag,
+  .eyebrow,
+  .progress-caption,
+  .section-kicker,
+  .start-choice small,
+  .field-label > span,
+  .field-hint,
+  .tone-tip p,
+  .privacy-note,
+  .option-copy small,
+  .boundary-note p,
+  .setup-footer,
+  .sidebar-bottom p,
+  .sidebar-version,
+  .mindmap-title-copy span,
+  .mindmap-toolbar-copy small,
+  .mindmap-root-node small,
+  .mindmap-branch-heading small,
+  .mindmap-window-footer > span
+) { font-size: 12px; }
+:root .wiki-studio { font-size: 13.5px; }
+:root .wiki-toolbar { background: linear-gradient(var(--pop-cream),#d4d0c8); }
+:root .wiki-toolbar-title p { font-size: 12.5px; }
+:root .wiki-eyebrow { font-size: 12px; color: var(--pop-ink); }
+:root .wiki-create-type, :root .wiki-type-control { font-size: 12px; }
+:root .wiki-create-type select, :root .wiki-type-control select { border: 2px solid var(--pop-line); border-radius: 11px; font-size: 12.5px; box-shadow: 0 3px 0 var(--pop-line); }
+:root .wiki-button, :root .wiki-delete-button, :root .wiki-text-button, :root .wiki-table-open, :root .wiki-icon-add { border-color: var(--pop-line); border-radius: 11px; font-size: 12.5px; box-shadow: 0 3px 0 var(--pop-line); }
+:root .wiki-button:hover:not(:disabled), :root .wiki-delete-button:hover:not(:disabled), :root .wiki-text-button:hover:not(:disabled), :root .wiki-table-open:hover:not(:disabled), :root .wiki-icon-add:hover:not(:disabled) { background: var(--pop-cream); }
+:root .wiki-button:active:not(:disabled), :root .wiki-delete-button:active:not(:disabled), :root .wiki-text-button:active:not(:disabled) { border-style: solid; box-shadow: 0 3px 0 var(--pop-line); }
+:root .wiki-button-primary { border-color: var(--pop-line) var(--pop-line) var(--pop-line) var(--pop-line); background: linear-gradient(var(--pop-sky-d),var(--pop-brick)); }
+:root .wiki-button-primary:hover:not(:disabled) { background: linear-gradient(var(--pop-sky-d),var(--pop-brick)); }
+:root .wiki-save-status { font-size: 12px; }
+:root .wiki-save-status.saving { color: var(--pop-ink); }
+:root .wiki-library-pane { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .wiki-library-heading strong { font-size: 14.5px; }
+:root .wiki-library-heading small { font-size: 12px; }
+:root .wiki-filter-tabs button { border: 2px solid var(--pop-line); border-radius: 11px; font-size: 12px; box-shadow: 0 3px 0 var(--pop-line); }
+:root .wiki-filter-tabs button.active, :root .wiki-filter-tabs button[aria-pressed="true"] { border-style: solid; box-shadow: 0 3px 0 var(--pop-line); }
+:root .wiki-search { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .wiki-search input { font-size: 12.5px; }
+:root .wiki-list-item { border-radius: 11px; }
+:root .wiki-list-item:hover { background: var(--pop-cream); }
+:root .wiki-list-item.active { border-color: var(--pop-line); }
+:root .wiki-list-icon { color: var(--pop-ink); }
+:root .wiki-list-copy strong { font-size: 12.5px; }
+:root .wiki-list-copy small { font-size: 12px; }
+:root .wiki-list-item.active .wiki-list-icon { color: var(--pop-ink); background: var(--pop-cream); }
+:root .wiki-list-empty p { font-size: 12.5px; }
+:root .wiki-library-footer { font-size: 12px; }
+:root .wiki-dashboard-heading { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .wiki-dashboard-heading p { font-size: 13.5px; }
+:root .wiki-stat-card { border: 2px solid var(--pop-line); border-radius: 11px; box-shadow: 0 3px 0 var(--pop-line); }
+:root .wiki-stat-card small { font-size: 12.5px; }
+:root .wiki-character-directory, :root .wiki-quick-pages { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .wiki-directory-table { font-size: 12.5px; }
+:root .wiki-directory-table tbody tr:hover { background: var(--pop-cream); }
+:root .wiki-table-empty { font-size: 12px; }
+:root .wiki-directory-empty p { font-size: 12.5px; }
+:root .wiki-recent-page strong { font-size: 12.5px; }
+:root .wiki-recent-page small { font-size: 12px; }
+:root .wiki-muted-note { font-size: 12.5px; }
+:root .wiki-entry-header { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .wiki-entry-kicker { font-size: 12px; }
+:root .wiki-portrait-card { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .wiki-portrait-frame { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); background-color: var(--pop-cream); background-image: linear-gradient(45deg,var(--pop-cream) 25%,transparent 25%),linear-gradient(-45deg,var(--pop-cream) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,var(--pop-cream) 75%),linear-gradient(-45deg,transparent 75%,var(--pop-cream) 75%); }
+:root .wiki-photo-placeholder { font-size: 12.5px; }
+:root .wiki-text-button { font-size: 12px; }
+:root .wiki-text-button[aria-pressed="true"] { border-style: solid; box-shadow: 0 3px 0 var(--pop-line); }
+:root .wiki-photo-storage-note { font-size: 12px; }
+:root .wiki-inline-error { font-size: 12.5px; }
+:root .wiki-field > span { font-size: 12.5px; }
+:root .wiki-field small { font-size: 12px; }
+:root .wiki-field input, :root .wiki-field textarea { border: 2px solid var(--pop-line); border-radius: 11px; font-size: 13.5px; box-shadow: 0 3px 0 var(--pop-line); }
+:root .wiki-field input:focus, :root .wiki-field textarea:focus, :root .wiki-search:focus-within { outline: 2px solid var(--pop-line); }
+:root .wiki-store-warning strong { font-size: 13.5px; }
+:root .wiki-store-warning p { font-size: 12.5px; }
+:root .wiki-save-warning { font-size: 12.5px; }
+:root .wiki-header-local { font-size: 12px; }
+:root .wiki-nav-action.active { border-color: var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); background: var(--pop-cream); color: var(--pop-ink); }
+:root .image-editor-window { border-color: var(--pop-line); box-shadow: 5px 6px 0 var(--pop-line); }
+:root .image-editor-titlebar h2 { font-size: 14.5px; }
+:root .image-editor-titlebar p { font-size: 12px; }
+:root .image-editor-canvas { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); background-color: var(--pop-cream); background-image: linear-gradient(45deg,var(--pop-cream) 25%,transparent 25%),linear-gradient(-45deg,var(--pop-cream) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,var(--pop-cream) 75%),linear-gradient(-45deg,transparent 75%,var(--pop-cream) 75%); }
+:root .image-editor-mode, :root .image-editor-tools { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .image-editor-mode button, :root .image-editor-tools button, :root .image-editor-actions button { border: 2px solid var(--pop-line); border-radius: 11px; font-size: 12.5px; box-shadow: 0 3px 0 var(--pop-line); }
+:root .image-editor-mode button[aria-pressed="true"], :root .image-editor-tools button[aria-pressed="true"] { border-style: solid; box-shadow: 0 3px 0 var(--pop-line); }
+:root .image-editor-tools legend { font-size: 12.5px; }
+:root .image-editor-tools label { font-size: 12.5px; }
+:root .image-editor-tools p { font-size: 12px; }
+:root .image-editor-error { font-size: 12.5px; }
+:root .image-editor-actions button:last-child { border-color: var(--pop-line) var(--pop-line) var(--pop-line) var(--pop-line); background: linear-gradient(var(--pop-sky-d),var(--pop-brick)); }
+:root .image-editor-window button:focus-visible, :root .wiki-studio button:focus-visible { outline: 2px solid var(--pop-line); }
+:root.dark .wiki-toolbar, :root.dark .wiki-entry-header { border-color: var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root.dark .wiki-search, :root.dark .wiki-directory-table-wrap, :root.dark .wiki-field input, :root.dark .wiki-field textarea, :root.dark .wiki-create-type select, :root.dark .wiki-type-control select { border-color: var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root.dark .wiki-stat-card, :root.dark .wiki-button, :root.dark .wiki-delete-button, :root.dark .wiki-text-button, :root.dark .wiki-table-open, :root.dark .wiki-icon-add, :root.dark .image-editor-mode button, :root.dark .image-editor-tools button, :root.dark .image-editor-actions button { border-color: var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root.dark .image-editor-window, :root.dark .image-editor-mode, :root.dark .image-editor-tools { border-color: var(--pop-line); box-shadow: 5px 6px 0 var(--pop-line); }
+:root.dark .wiki-portrait-frame, :root.dark .image-editor-canvas { border-color: var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .backup-open-button { border: 2px solid var(--pop-line); border-radius: 11px; font-size: 12.5px; box-shadow: 0 3px 0 var(--pop-line); }
+:root .backup-open-button:hover { background: linear-gradient(var(--pop-sky-d),var(--pop-brick)); }
+:root .backup-dialog-window { border-color: var(--pop-line); box-shadow: 5px 6px 0 var(--pop-line); }
+:root .backup-dialog-titlebar { background: linear-gradient(90deg,var(--pop-brick),var(--pop-brick) 67%,var(--pop-sky-d)); }
+:root .backup-dialog-titlebar h2 { font-size: 14.5px; }
+:root .backup-close-button { border: 2px solid var(--pop-line); border-radius: 11px; box-shadow: 0 3px 0 var(--pop-line); color: var(--pop-ink); background: var(--pop-cream); }
+:root .backup-intro { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .backup-intro p { font-size: 12.5px; }
+:root .backup-scope-grid span { font-size: 12.5px; }
+:root .backup-privacy-note { font-size: 12px; border: 1px solid var(--pop-line); color: var(--pop-ink); background: var(--pop-cream); }
+:root .backup-primary-button, :root .backup-secondary-button { border: 2px solid var(--pop-line); border-radius: 11px; font-size: 12.5px; box-shadow: 0 3px 0 var(--pop-line); }
+:root .backup-primary-button { border-color: var(--pop-line) var(--pop-line) var(--pop-line) var(--pop-line); background: linear-gradient(var(--pop-sky-d),var(--pop-brick)); }
+:root .backup-primary-button:hover:not(:disabled) { background: linear-gradient(var(--pop-sky-d),var(--pop-brick)); }
+:root .backup-secondary-button:hover:not(:disabled) { color: var(--pop-ink); background: var(--pop-cream); }
+:root .backup-message { font-size: 12.5px; }
+:root .backup-info { border-color: var(--pop-line); color: var(--pop-ink); background: var(--pop-cream); }
+:root .backup-restore-preview { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .backup-preview-heading h3 { font-size: 14.5px; }
+:root .backup-preview-heading p { font-size: 12px; }
+:root .backup-preview-heading > span { font-size: 12px; border: 1px solid var(--pop-line); color: var(--pop-ink); background: var(--pop-cream); }
+:root .backup-counts span, :root .backup-created-at { font-size: 12px; }
+:root .backup-replace-warning { font-size: 12.5px; }
+:root .backup-confirm-label { font-size: 12.5px; }
+:root .restore-recovery-card { border-color: var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .restore-recovery-card p { font-size: 14.5px; }
+:root .restore-recovery-card button { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); background: linear-gradient(var(--pop-sky-d),var(--pop-brick)); }
+:root .restore-cross-tab-body > p { font-size: 13.5px; }
+:root .restore-cross-tab-progress { font-size: 12.5px; }
+:root.dark .backup-open-button { border-color: var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .tools-sidebar { border-color: var(--pop-line); border-radius: 16px; box-shadow: 5px 6px 0 var(--pop-line); }
+:root .tools-dock-titlebar strong { font-size: 12.5px; }
+:root .tools-dock-titlebar small { font-size: 12px; }
+:root .tools-dock-card { border: 2px solid var(--pop-line); border-radius: 11px; box-shadow: 0 3px 0 var(--pop-line); }
+:root .tools-dock-card:hover:not(:disabled) { background: var(--pop-cream); }
+:root .tools-dock-card:active:not(:disabled),
+:root .tools-dock-card.active { border-style: solid; box-shadow: 0 3px 0 var(--pop-line); }
+:root .tools-dock-icon { color: var(--pop-ink); }
+:root .tools-dock-card.active .tools-dock-icon { color: var(--pop-ink); background: var(--pop-cream); }
+:root .tools-dock-copy strong { font-size: 12px; }
+:root .tools-dock-copy small { font-size: 12px; }
+:root .tools-dock-future strong { font-size: 12px; }
+:root .tools-dock-future small { font-size: 12px; }
+:root .wiki-source-panel { border: 2px solid var(--pop-line); box-shadow: 5px 6px 0 var(--pop-line); }
+:root .wiki-source-heading p { font-size: 12px; }
+:root .wiki-source-count { font-size: 12px; }
+:root .wiki-source-picker { font-size: 12.5px; }
+:root .wiki-source-picker select { border: 2px solid var(--pop-line); border-radius: 11px; font-size: 12.5px; box-shadow: 0 3px 0 var(--pop-line); }
+:root .wiki-source-picker small { font-size: 12px; }
+:root .wiki-source-linked-list li > span { font-size: 12px; }
+:root .wiki-source-empty { font-size: 12px; }
+:root .wiki-source-search { font-size: 12.5px; }
+:root .wiki-source-search input { border: 2px solid var(--pop-line); border-radius: 11px; font-size: 12.5px; box-shadow: 0 3px 0 var(--pop-line); }
+:root .roulette-back,
+:root .roulette-spin-button,
+:root .roulette-use-button,
+:root .roulette-add-form button { border: 2px solid var(--pop-line); border-radius: 11px; font-size: 13.5px; box-shadow: 0 3px 0 var(--pop-line); }
+:root .roulette-eyebrow { font-size: 12px; }
+:root .roulette-heading p { font-size: 13.5px; }
+:root .roulette-machine,
+:root .roulette-topic-panel { border-color: var(--pop-line); box-shadow: 5px 6px 0 var(--pop-line); }
+:root .roulette-pointer { color: var(--pop-ink); }
+:root .roulette-wheel { border: 8px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .roulette-wheel-center { border: 4px solid var(--pop-line); font-size: 12px; box-shadow: 0 3px 0 var(--pop-line); color: var(--pop-ink); background: var(--pop-cream); }
+:root .roulette-spin-button { background: linear-gradient(var(--pop-brick), var(--pop-brick)); }
+:root .roulette-empty-hint { font-size: 12.5px; }
+:root .roulette-result { border: 2px solid var(--pop-line); font-size: 12.5px; box-shadow: 0 3px 0 var(--pop-line); }
+:root .roulette-result > span { font-size: 12px; }
+:root .roulette-panel-heading p { font-size: 12px; }
+:root .roulette-storage-error { font-size: 12.5px; }
+:root .roulette-add-form input,
+:root .roulette-topic-list input { border: 2px solid var(--pop-line); border-radius: 11px; font-size: 13.5px; box-shadow: 0 3px 0 var(--pop-line); }
+:root .roulette-topic-number { font-size: 12px; color: var(--pop-ink); }
+:root .roulette-list-empty { font-size: 12.5px; }
+:root .roulette-list-note { font-size: 12px; }
+:root .feature-guide-window { border-color: var(--pop-line); font-size: 13.5px; box-shadow: 5px 6px 0 var(--pop-line); }
+:root .feature-guide-title-copy strong { font-size: 14.5px; }
+:root .feature-guide-title-copy span { font-size: 12px; }
+:root .feature-guide-intro { font-size: 13.5px; }
+:root .feature-guide-card { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .feature-guide-card h2 { font-size: 13.5px; }
+:root .feature-guide-card-heading small { font-size: 12px; }
+:root .feature-guide-footer { font-size: 12px; }
+:root .production-window { border-color: var(--pop-line); box-shadow: 5px 6px 0 var(--pop-line); }
+:root .production-titlebar { background: linear-gradient(90deg, var(--pop-brick), var(--pop-brick) 67%, var(--pop-sky-d)); }
+:root .production-title-copy strong { font-size: 13.5px; }
+:root .production-title-copy span { font-size: 12px; }
+:root .production-intro { font-size: 12.5px; border: 1px solid var(--pop-line); color: var(--pop-ink); background: var(--pop-cream); }
+:root .production-mode-tabs button,
+:root .production-primary,
+:root .production-secondary { border: 2px solid var(--pop-line); border-radius: 11px; font-size: 12.5px; box-shadow: 0 3px 0 var(--pop-line); }
+:root .production-mode-tabs button.active { border-style: solid; box-shadow: 0 3px 0 var(--pop-line); background: linear-gradient(var(--pop-sky-d), var(--pop-brick)); }
+:root .production-mode-tabs button:not(.active):hover,
+:root .production-secondary:hover:not(:disabled) { background: var(--pop-cream); }
+:root .production-brief { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .production-brief > label,
+:root .production-search-form > label { font-size: 12.5px; }
+:root .production-brief textarea,
+:root .production-search-form input,
+:root .production-select-label select { border: 2px solid var(--pop-line); border-radius: 11px; font-size: 13.5px; box-shadow: 0 3px 0 var(--pop-line); }
+:root .production-brief textarea:focus,
+:root .production-search-form input:focus,
+:root .production-select-label select:focus { outline: 2px solid var(--pop-line); }
+:root .production-select-label { font-size: 12px; }
+:root .production-language-note { font-size: 12px; }
+:root .production-primary { border-color: var(--pop-line) var(--pop-line) var(--pop-line) var(--pop-line); background: linear-gradient(var(--pop-sky-d), var(--pop-brick)); }
+:root .production-primary:hover:not(:disabled) { background: linear-gradient(var(--pop-sky-d), var(--pop-brick)); }
+:root .production-error { font-size: 12.5px; }
+:root .production-plan,
+:root .production-reference-search { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .production-section-heading p { font-size: 12px; }
+:root .production-kicker { font-size: 11px; color: var(--pop-ink); }
+:root .production-generated { font-size: 12px; border: 1px solid var(--pop-line); color: var(--pop-ink); background: var(--pop-cream); }
+:root .production-storyboard-table { font-size: 12px; }
+:root .production-storyboard-table caption { font-size: 12px; }
+:root .production-storyboard-table thead th { background: var(--pop-brick); }
+:root .production-panel-frame { border: 2px solid var(--pop-line); color: var(--pop-ink); background: repeating-linear-gradient(
+    135deg,
+    var(--pop-cream),
+    var(--pop-cream) 8px,
+    var(--pop-cream) 8px,
+    var(--pop-cream) 16px
+  ); }
+:root .production-panel-frame span { font-size: 11px; border: 1px solid var(--pop-line); }
+:root .production-panel-frame small { font-size: 11px; }
+:root .production-panel-index { font-size: 11px; color: var(--pop-ink); }
+:root .production-panel-copy p { font-size: 12px; }
+:root .production-reference-heading > svg { color: var(--pop-ink); }
+:root .production-search-form small { font-size: 12px; }
+:root .production-search-state { font-size: 12.5px; }
+:root .production-image-preview { background: var(--pop-cream); }
+:root .production-image-copy h4 { font-size: 12.5px; }
+:root .production-image-copy p { font-size: 12px; }
+:root .production-image-copy a { font-size: 12px; color: var(--pop-ink); }
+:root .production-window-footer > span { font-size: 12px; }
+:root.dark .production-mode-tabs button,
+:root.dark .production-primary,
+:root.dark .production-secondary { border-color: var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root.dark .production-brief textarea,
+:root.dark .production-search-form input,
+:root.dark .production-select-label select { border-color: var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .reply-language-control { font-size: 12px; }
+:root .reply-language-control select { border-radius: 11px; font-size: 12px; }
+:root.dark .reply-language-control select { border-color: var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .language-control select { border-radius: 11px; font-size: 12px; }
+:root.dark .language-control { border-color: var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+.setting-tools-window { border-color: #fff var(--pop-line) var(--pop-line) #fff; font-size: 13.5px; box-shadow: 5px 6px 0 var(--pop-line); }
+.setting-tools-titlebar strong { font-size: 13.5px; }
+.setting-tools-titlebar small { font-size: 12px; }
+.setting-tools-description { font-size: 12.5px; }
+.setting-tools-tabs button { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+.setting-tools-tabs button[aria-selected="true"] { border-style: solid; box-shadow: 0 3px 0 var(--pop-line); }
+.setting-tools-tabs button span { font-size: 12px; }
+.setting-panel-heading { border: 2px solid var(--pop-line); box-shadow: 5px 6px 0 var(--pop-line); }
+.setting-panel-heading p { font-size: 12.5px; }
+.unresolved-add-form label { font-size: 12.5px; }
+.unresolved-add-form input { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+.unresolved-add-form > small { font-size: 12px; }
+.setting-primary-button,
+.setting-secondary-button { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+.setting-primary-button { border-color: var(--pop-line) var(--pop-line) var(--pop-line) var(--pop-line); background: linear-gradient(var(--pop-sky-d), var(--pop-brick)); }
+.unresolved-list li p { font-size: 13.5px; }
+.setting-tool-link,
+.setting-text-button { font-size: 12px; }
+.setting-empty-state strong { font-size: 13.5px; }
+.setting-empty-state p { font-size: 12.5px; }
+.conflict-privacy-note { font-size: 12.5px; border: 1px solid var(--pop-line); color: var(--pop-ink); background: var(--pop-cream); }
+.conflict-source-count,
+.setting-tool-note { font-size: 12px; }
+.conflict-result-card { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+.conflict-result-heading > span { font-size: 12px; }
+.conflict-result-heading p { font-size: 12.5px; }
+.conflict-source-card > strong { font-size: 12px; }
+.conflict-source-card blockquote { font-size: 12.5px; }
+.conflict-source-card > small { font-size: 12px; }
+.setting-choice-button { border: 2px solid var(--pop-line); font-size: 12px; box-shadow: 0 3px 0 var(--pop-line); }
+.setting-choice-button.selected { border-style: solid; box-shadow: 0 3px 0 var(--pop-line); }
+.setting-choice-label { font-size: 12px; }
+.conflict-choice-status { font-size: 12px; }
+.setting-tool-error { font-size: 12.5px; }
+.setting-history-meta { font-size: 12px; }
+.setting-history-content > strong { font-size: 12.5px; }
+.setting-history-content > p { font-size: 12px; }
+.setting-history-details { font-size: 12px; }
+.setting-tools-footer { font-size: 12px; }
+:root .language-control { font-size: 12px; }
+:root .language-control select { border-radius: 11px; font-size: 12px; }
+:root.dark .language-control { border-color: var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+@media (max-width: 900px) {
+  .header-action { font-size: 12px; }
+}
+@media (max-width: 680px) {
+  .breadcrumb { font-size: 12px; }
+  .breadcrumb strong { font-size: 12.5px; }
+  .level-control select { font-size: 12px; }
+  .conversation-meta { font-size: 11px; }
+  .message-bubble { font-size: 12.5px; }
+  .message-meta { font-size: 11px; }
+  .suggestion-chip { font-size: 11px; }
+  .composer textarea { font-size: 12.5px; }
+  .composer-hint { font-size: 10px; }
+  .setup-prompt { font-size: 12px; }
+  :root .breadcrumb { font-size: 11px; }
+  :root .breadcrumb strong { font-size: 12px; }
+  :root .level-control select { font-size: 11px; }
+}
+@media (max-width: 360px) {
+  :root .level-control select { font-size: 10px; }
+}
+@media (max-width: 760px) {
+  :root .wiki-library-pane { border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+}
+@media (max-width: 390px) {
+  :root .wiki-button { font-size: 12px; }
+}
+@media (max-width: 520px) {
+  :root .roulette-back { font-size: 12.5px; }
+}
+@media (max-width: 700px) {
+  :root .feature-guide-footer { font-size: 12px; }
+}
+@media (max-width: 560px) {
+  :root .production-window-footer > span { font-size: 11px; }
+}
+
+/* ===================== 손으로 다듬은 팝 레이어 ===================== */
+
+/* --- 폰트: 본문은 굵은 고딕, 제목/버튼은 둥글고 통통한 Jua --- */
+:root:root:root body,
+:root:root:root body :where(*:not(code, pre, kbd, svg, svg *)) {
+  font-family: var(--pop-font-body);
+  font-weight: 700;
+  font-synthesis: none;
+}
+:root:root:root body :is(h1, h2, h3, h4, button, button *, .brand-copy strong, .tools-dock-copy strong,
+  [class*="titlebar"] strong, [class*="titlebar"] h2, .conversation-title-group h1, .eyebrow,
+  .sidebar-section-title, .section-kicker, .setup-card h2, .no-chat-state h1) {
+  font-family: var(--pop-font-display);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.markdown-content strong, .markdown-content b { font-weight: 900; }
+.message-bubble, .markdown-content { line-height: 1.7; }
+.composer textarea { font-size: 14px; }
+::selection { background: var(--pop-butter); color: var(--pop-ink); }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid var(--pop-sky-d); outline-offset: 2px;
+}
+
+/* --- 배경: 노란 바탕 + 물방울 + 컬러 원 --- */
+:root .app-frame {
+  background-color: var(--pop-bg);
+  background-image:
+    radial-gradient(circle at 5% 12%, var(--pop-sky) 0 62px, transparent 63px),
+    radial-gradient(circle at 96% 88%, var(--pop-pink) 0 90px, transparent 91px),
+    radial-gradient(circle at 93% 9%, var(--pop-lime) 0 50px, transparent 51px),
+    radial-gradient(circle at 3% 94%, var(--pop-orange) 0 70px, transparent 71px),
+    radial-gradient(rgba(143, 59, 59, .17) 22%, transparent 24%);
+  background-size: auto, auto, auto, auto, 22px 22px;
+  background-attachment: fixed;
+  gap: 14px;
+}
+:root .workspace {
+  background-color: var(--retro-surface);
+  background-image: radial-gradient(color-mix(in srgb, var(--pop-ink) 11%, transparent) 1.3px, transparent 1.6px);
+  background-size: 20px 20px;
+}
+:root .message-scroll, :root .setup-scroll, :root .conversation-shell { background: transparent; }
+
+/* --- 제목줄: 어두운 붉은색 스티커 띠 + 점선 --- */
+:root .brand-row, :root .workspace-header, :root .mindmap-titlebar, :root .tools-dock-titlebar {
+  border-bottom: 3px solid var(--pop-line);
+  background-image: linear-gradient(90deg, var(--retro-title), var(--retro-title-light));
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .28);
+}
+:root .brand-row { border-radius: 13px 13px 0 0; margin: -12px -11px 14px; }
+:root .workspace-header { border-radius: 13px 13px 0 0; min-height: 44px; }
+:root .tools-dock-titlebar { background-image: linear-gradient(90deg, #4a78a8, var(--pop-sky-d)); }
+:root .brand-mark { border: 2px solid var(--pop-line); transform: rotate(-6deg); box-shadow: 2px 2px 0 var(--pop-line); }
+:root .conversation-title-group h1 { color: var(--pop-ink); text-shadow: 3px 3px 0 var(--pop-butter); }
+
+/* --- 말풍선 --- */
+:root .message-bubble { padding: 13px 16px; border: 2px solid var(--pop-line); border-radius: 16px; box-shadow: 3px 3px 0 var(--pop-line); }
+:root .assistant-bubble { background: var(--retro-panel); border-radius: 4px 16px 16px 16px; }
+:root .user-bubble { background: var(--pop-sky); color: var(--pop-ink); border-radius: 16px 4px 16px 16px; }
+:root .assistant-avatar { border: 2px solid var(--pop-line); border-radius: 50%; background: var(--pop-pink); color: var(--pop-ink); box-shadow: 2px 2px 0 var(--pop-line); }
+:root .composer { border: 3px solid var(--pop-line); border-radius: 16px; box-shadow: 4px 4px 0 var(--pop-line); background: var(--retro-input); }
+:root .composer:focus-within { box-shadow: 4px 4px 0 var(--pop-sky-d); border-color: var(--pop-line); }
+:root .composer-zone { border-top: 3px dashed var(--pop-line); background: color-mix(in srgb, var(--pop-butter) 55%, var(--retro-surface)); }
+:root .day-divider span { background: var(--pop-pink); border: 2px solid var(--pop-line); border-radius: 999px; padding: 2px 12px; color: var(--pop-ink); }
+
+/* --- 버튼: 입체 스티커 (누르면 쑥 들어감) --- */
+:root .primary-button {
+  border: 2px solid var(--pop-line);
+  border-radius: 12px;
+  background: var(--pop-brick);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--pop-line);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .3);
+}
+:root .primary-button:hover:not(:disabled) { background: #c4655a; border-color: var(--pop-line); transform: translateY(-2px); box-shadow: 0 6px 0 var(--pop-line); }
+:root .primary-button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--pop-line); }
+:root .new-chat-button, :root .theme-toggle, :root .favorites-filter-toggle, :root .classic-button, :root .header-action,
+:root .backup-open-button, :root .tools-dock-card { transition: transform .12s, box-shadow .12s, background .12s; }
+:root .new-chat-button { background: var(--pop-lime); color: var(--pop-ink); }
+:root .theme-toggle { background: var(--pop-sky); color: var(--pop-ink); }
+:root .backup-open-button { background: var(--pop-orange); color: var(--pop-ink); }
+:root .new-chat-button:hover, :root .theme-toggle:hover, :root .classic-button:hover, :root .header-action:hover:not(:disabled),
+:root .backup-open-button:hover, :root .tools-dock-card:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 5px 0 var(--pop-line); filter: brightness(1.04); }
+:root .new-chat-button:active, :root .theme-toggle:active, :root .classic-button:active, :root .header-action:active:not(:disabled),
+:root .backup-open-button:active, :root .tools-dock-card:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 var(--pop-line); }
+
+/* --- 우측 도구 카드: 칸마다 다른 색 --- */
+:root .tools-dock-card:not(.active):nth-child(5n+1) { background: var(--pop-sky); }
+:root .tools-dock-card:not(.active):nth-child(5n+2) { background: var(--pop-pink); }
+:root .tools-dock-card:not(.active):nth-child(5n+3) { background: var(--pop-butter); }
+:root .tools-dock-card:not(.active):nth-child(5n+4) { background: var(--pop-lime); }
+:root .tools-dock-card:not(.active):nth-child(5n+5) { background: var(--pop-orange); }
+:root .tools-dock-card.active { background: var(--retro-selected); color: var(--retro-selected-text); }
+:root .tools-dock-icon { border: 2px solid var(--pop-line); border-radius: 50%; background: var(--retro-panel); color: var(--pop-ink); }
+:root .tools-dock-future { border: 2px dashed var(--pop-line); border-radius: 12px; }
+
+/* --- 목록/칩/선택지 --- */
+:root .chat-list-item { border-radius: 12px; }
+:root .chat-list-item:hover { background: var(--pop-cream); border-color: var(--pop-line); }
+:root .chat-list-item.active { background: var(--retro-selected); border: 2px solid var(--pop-line); box-shadow: 0 3px 0 var(--pop-line); }
+:root .chat-item-icon { border: 2px solid var(--pop-line); border-radius: 50%; background: var(--pop-butter); color: var(--pop-ink); }
+:root .suggestion-chip, :root .genre-chip { border: 2px solid var(--pop-line); border-radius: 999px; box-shadow: 0 3px 0 var(--pop-line); color: var(--pop-ink); }
+:root .suggestion-chip:nth-child(4n+1), :root .genre-chip:nth-child(4n+1) { background: var(--pop-sky); }
+:root .suggestion-chip:nth-child(4n+2), :root .genre-chip:nth-child(4n+2) { background: var(--pop-pink); }
+:root .suggestion-chip:nth-child(4n+3), :root .genre-chip:nth-child(4n+3) { background: var(--pop-lime); }
+:root .suggestion-chip:nth-child(4n+4), :root .genre-chip:nth-child(4n+4) { background: var(--pop-butter); }
+:root .genre-chip.chosen { background: var(--retro-selected); color: var(--retro-selected-text); transform: translateY(2px); box-shadow: 0 1px 0 var(--pop-line); }
+:root .start-choice, :root .participation-option { background: var(--retro-panel); }
+:root .start-choice.selected, :root .participation-option.selected { background: var(--pop-butter); transform: translateY(2px); box-shadow: 0 1px 0 var(--pop-line); }
+:root .text-field, :root input[type="text"], :root input[type="search"], :root textarea, :root select { border: 2px solid var(--pop-line); border-radius: 10px; background: var(--retro-input); color: var(--retro-text); box-shadow: inset 0 2px 0 rgba(52, 67, 106, .08); }
+:root .text-field:focus { box-shadow: 0 0 0 3px var(--pop-sky); }
+:root .lore-banner { border: 2px dashed var(--pop-line); border-radius: 14px; background: var(--pop-cream); }
+:root .lore-banner-icon { border: 2px solid var(--pop-line); border-radius: 50%; background: var(--pop-sky); color: var(--pop-ink); }
+:root .status-pip { border: 2px solid var(--pop-line); background: var(--pop-lime); }
+
+/* --- 팝업 창 공통: 두꺼운 외곽선 + 큰 그림자 --- */
+:root [class$="-window"], :root [class*="-window "] { border-radius: 18px; overflow: hidden; }
+:root [class*="titlebar"] { border-radius: 0; }
+:root [class*="backdrop"] { background: rgba(61, 79, 115, .45); }
+
+/* --- 스크롤바 --- */
+* { scrollbar-width: thin; scrollbar-color: var(--pop-sky-d) transparent; }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--pop-sky-d); border: 3px solid var(--retro-surface); border-radius: 999px; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root * { transition: none !important; }
+}
+
+/* 입력창 안쪽 요소는 바깥 테두리만 쓰도록 */
+:root .composer textarea, :root .level-control select, :root .language-control select {
+  border: 0; box-shadow: none; background: transparent; border-radius: 0;
+}
+
+/* 다크 모드: 기존 초록 다크 규칙이 이기지 않도록 한 번 더 지정 */
+:root.dark body { background-color: var(--pop-bg); }
+:root.dark .workspace { background-color: var(--retro-surface); }
+:root.dark .message-scroll, :root.dark .setup-scroll, :root.dark .conversation-shell { background: transparent; background-color: transparent; }
+:root.dark .primary-button, :root.dark .primary-button:hover:not(:disabled) { background: var(--pop-brick); border-color: var(--pop-line); color: #fff; }
+:root.dark .user-bubble { background: var(--pop-sky); color: var(--pop-ink); border-color: var(--pop-line); }
+:root.dark .assistant-bubble { background: var(--retro-panel); border-color: var(--pop-line); }
+:root.dark .composer-zone { border-top: 3px dashed var(--pop-line); background: color-mix(in srgb, var(--pop-butter) 40%, var(--retro-surface)); }
+:root.dark .day-divider span { background: var(--pop-pink); color: #fff; border-color: var(--pop-line); }

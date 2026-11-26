@@ -8,6 +8,7 @@ import App from "./App";
 import { startLogin } from "./const";
 import { recoverWorldbuildingBackupIfNeeded } from "./lib/worldbuilding-backup-restore";
 import "./index.css";
+import "./theme-pop.css";
 
 const queryClient = new QueryClient();
 
