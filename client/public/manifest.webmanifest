@@ -1,0 +1,17 @@
+{
+  "name": "worldseed · 세계관 아이디어 도우미",
+  "short_name": "worldseed",
+  "description": "세계관을 존중하고 창작의 작은 씨앗을 건네는 아이디어 작업실.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8e7a8",
+  "theme_color": "#8f3b3b",
+  "icons": [
+    {
+      "src": "/manus-storage/async-images/SG61sh8mqLKRpdyrVrDqJZ/image-1.webp",
+      "sizes": "any",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}
