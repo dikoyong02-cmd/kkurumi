@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import {
   Archive, ArrowDown, Bookmark, BookOpen, Check, ChevronDown, Copy, Dices, FileText, Leaf, Menu, MessageCircle,
-  Film, HelpCircle, Languages, Moon, Network, Plus, Search, Send, Sparkles, Sprout, Sun, Trash2, X,
+  Film, HelpCircle, Languages, Moon, Network, Plus, Search, Send, Sparkles, Sun, Trash2, X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
@@ -26,6 +26,11 @@ import {
 import { replyLanguageLabels, type ReplyLanguage } from "@shared/worldbuilding-language";
 
 const ReactMarkdown = lazy(() => import("react-markdown").then(module => ({ default: module.default })));
+const MASCOT_IMAGE = "/manus-storage/async-images/SG61sh8mqLKRpdyrVrDqJZ/image-1.webp";
+
+function WorldseedMascot({ className = "", alt = "월드시드 마스코트" }: { className?: string; alt?: string }) {
+  return <img className={`worldseed-mascot ${className}`.trim()} src={MASCOT_IMAGE} alt={alt} />;
+}
 
 const QUICK_PROMPTS = [
   "이 세계관에 어울리는 소재 씨앗을 부탁해요",
@@ -376,7 +381,7 @@ export default function Home() {
       {mobileSidebarOpen && <button className="mobile-backdrop" aria-label="메뉴 닫기" inert={otherTabRestore} onClick={() => setMobileSidebarOpen(false)} />}
       <aside className={`sidebar ${mobileSidebarOpen ? "mobile-open" : ""}`} inert={otherTabRestore} aria-hidden={otherTabRestore}>
         <div className="brand-row">
-          <div className="brand-mark"><Sprout size={21} strokeWidth={1.8} /></div>
+          <div className="brand-mark"><WorldseedMascot /></div>
           <div className="brand-copy"><strong>worldseed</strong><span>창작의 작은 씨앗</span></div>
           <button className="icon-button sidebar-close" aria-label="메뉴 닫기" onClick={() => setMobileSidebarOpen(false)}><X size={18} /></button>
         </div>
@@ -445,14 +450,14 @@ export default function Home() {
         ) : activeChat ? (
           <div className="conversation-shell">
             {showLore && <section className="lore-banner"><div className="lore-banner-icon"><BookOpen size={18} /></div><div className="lore-banner-body"><div className="lore-banner-heading"><span>세계관 기준 노트</span><button className="icon-button" aria-label="설정 노트 닫기" onClick={() => setShowLore(false)}><X size={16} /></button></div><div className="lore-tags">{activeChat.genre.map(genre => <span key={genre} className="lore-tag">{genre}</span>)}{activeChat.toneContrast && <span className="lore-tag accent-tag">톤 반전 · {activeChat.toneContrast}</span>}<span className="lore-tag involvement-tag">{involvementLabels[activeChat.involvement]}</span></div><p>{activeChat.lore || "아직 입력된 기존 설정이 없어요. 새로 합의된 내용을 아래 대화에서 함께 쌓아가요."}</p></div></section>}
-            <div className="conversation-top"><div className="conversation-title-group"><span className="eyebrow"><span className="tiny-leaf"><Leaf size={13} /></span> 당신의 세계, 당신의 규칙</span><h1>{activeChat.title}</h1><div className="conversation-meta">{activeChat.genre.map(genre => <span key={genre}>{genre}</span>)}<i />{involvementLabels[activeChat.involvement]}<i />{formatTime(activeChat.updatedAt)} 업데이트</div></div><div className="top-seed-decoration" aria-hidden="true"><div className="seed-orbit orbit-one" /><div className="seed-orbit orbit-two" /><div className="seed-core"><Sprout size={27} /></div></div></div>
+            <div className="conversation-top"><div className="conversation-title-group"><span className="eyebrow"><span className="tiny-leaf"><Leaf size={13} /></span> 당신의 세계, 당신의 규칙</span><h1>{activeChat.title}</h1><div className="conversation-meta">{activeChat.genre.map(genre => <span key={genre}>{genre}</span>)}<i />{involvementLabels[activeChat.involvement]}<i />{formatTime(activeChat.updatedAt)} 업데이트</div></div><div className="top-seed-decoration" aria-hidden="true"><div className="seed-orbit orbit-one" /><div className="seed-orbit orbit-two" /><div className="seed-core"><WorldseedMascot /></div></div></div>
 
             <div className="message-scroll">
               <div className="message-column">
                 <div className="day-divider"><span>이 세계의 첫 페이지</span></div>
                 {activeChat.messages.map(message => (
                   <article id={`world-message-${message.id}`} key={message.id} tabIndex={-1} className={`message-row ${message.role === "user" ? "user-row" : "assistant-row"} ${sourceFocusId === message.id ? "source-message-highlight" : ""}`}>
-                    {message.role === "assistant" && <div className="assistant-avatar"><Sprout size={17} /></div>}
+                    {message.role === "assistant" && <div className="assistant-avatar"><WorldseedMascot /></div>}
                     <div className={`message-content-wrap ${message.role === "user" ? "user-content-wrap" : ""}`}>
                       <div className="message-meta"><span>{message.role === "user" ? "나" : "씨앗 도우미"}</span><time>{formatTime(message.createdAt)}</time></div>
                       <div className={`message-bubble ${message.role === "user" ? "user-bubble" : "assistant-bubble"}`}>
@@ -462,7 +467,7 @@ export default function Home() {
                     </div>
                   </article>
                 ))}
-                {isBusy && <article className="message-row assistant-row"><div className="assistant-avatar thinking-avatar"><Sprout size={17} /></div><div className="thinking-bubble"><span className="thinking-dots"><i /><i /><i /></span><span>작은 씨앗을 고르고 있어요</span></div></article>}
+                {isBusy && <article className="message-row assistant-row"><div className="assistant-avatar thinking-avatar"><WorldseedMascot /></div><div className="thinking-bubble"><span className="thinking-dots"><i /><i /><i /></span><span>작은 씨앗을 고르고 있어요</span></div></article>}
                 {activeChat.messages.length <= 1 && !isBusy && <div className="suggestion-area"><span className="suggestion-heading"><Sparkles size={14} /> 여기서 시작할 수 있어요</span><div className="suggestion-list">{QUICK_PROMPTS.map(prompt => <button key={prompt} className="suggestion-chip" onClick={() => void sendMessage(prompt)}>{prompt}<ArrowDown size={13} /></button>)}</div></div>}
                 <div ref={endOfMessages} />
               </div>
@@ -471,7 +476,7 @@ export default function Home() {
             <div className="composer-zone"><form className="composer" onSubmit={handleSubmit}><textarea value={draft} onChange={event => setDraft(event.target.value)} onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); void sendMessage(draft); } }} placeholder="막힌 지점이나 떠오른 소재를 적어주세요…" rows={1} disabled={isBusy} aria-label="메시지 입력"/><button className="send-button" type="submit" disabled={!draft.trim() || isBusy} aria-label="메시지 보내기">{isBusy ? <span className="send-spinner" /> : <Send size={17} />}</button></form><div className="composer-hint"><span><Sparkles size={12} /> 완성본 대신 작은 아이디어의 씨앗만 제안해요</span><span><kbd>Enter</kbd> 보내기 · <kbd>Shift + Enter</kbd> 줄 바꿈</span></div></div>
           </div>
         ) : (
-          <div className="no-chat-state"><div className="seed-emblem"><Sprout size={24} /></div><h1>다시 심을 세계를 골라주세요</h1><p>저장된 채팅을 열거나 새로운 세계관을 시작해 보세요.</p><button className="primary-button" onClick={() => { setSetupOpen(true); setActiveView("chat"); }}><Plus size={17} /> 새 세계관 채팅</button></div>
+          <div className="no-chat-state"><div className="seed-emblem"><WorldseedMascot /></div><h1>다시 심을 세계를 골라주세요</h1><p>저장된 채팅을 열거나 새로운 세계관을 시작해 보세요.</p><button className="primary-button" onClick={() => { setSetupOpen(true); setActiveView("chat"); }}><Plus size={17} /> 새 세계관 채팅</button></div>
         )}
       </main>
       <aside className="tools-sidebar" inert={otherTabRestore} aria-hidden={otherTabRestore} aria-label="세계관 기능 칸">

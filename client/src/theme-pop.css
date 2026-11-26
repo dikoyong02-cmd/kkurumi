@@ -724,3 +724,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 :root.dark .assistant-bubble { background: var(--retro-panel); border-color: var(--pop-line); }
 :root.dark .composer-zone { border-top: 3px dashed var(--pop-line); background: color-mix(in srgb, var(--pop-butter) 40%, var(--retro-surface)); }
 :root.dark .day-divider span { background: var(--pop-pink); color: #fff; border-color: var(--pop-line); }
+
+/* --- 월드시드 삼각형 마스코트 --- */
+:root .worldseed-mascot { display: block; width: 100%; height: 100%; object-fit: contain; }
+:root .brand-mark .worldseed-mascot { width: 30px; height: 30px; transform: rotate(5deg); }
+:root .assistant-avatar .worldseed-mascot { width: 24px; height: 24px; }
+:root .seed-core .worldseed-mascot { width: 40px; height: 40px; transform: rotate(9deg); }
+:root .seed-emblem .worldseed-mascot { width: 35px; height: 35px; transform: rotate(4deg); }
