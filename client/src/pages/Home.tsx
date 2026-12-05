@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import {
-  Archive, ArrowDown, Bookmark, BookOpen, Check, ChevronDown, Copy, Dices, FileText, Leaf, Menu, MessageCircle,
+  Archive, ArrowDown, Bookmark, BookOpen, Check, ChevronDown, Copy, Dices, Download, FileText, Leaf, Menu, MessageCircle,
   Film, HelpCircle, Languages, Moon, Network, Plus, Search, Send, Sparkles, Sun, Trash2, X,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -31,6 +31,11 @@ const MASCOT_IMAGE = "/manus-storage/async-images/SG61sh8mqLKRpdyrVrDqJZ/image-1
 function WorldseedMascot({ className = "", alt = "월드시드 마스코트" }: { className?: string; alt?: string }) {
   return <img className={`worldseed-mascot ${className}`.trim()} src={MASCOT_IMAGE} alt={alt} />;
 }
+
+type BeforeInstallPromptEvent = Event & {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
+};
 
 const QUICK_PROMPTS = [
   "이 세계관에 어울리는 소재 씨앗을 부탁해요",
@@ -78,6 +83,8 @@ export default function Home() {
   const [otherTabRestore, setOtherTabRestore] = useState(() => isWorldseedRestoreInProgress());
   const [storageWarning, setStorageWarning] = useState(false);
   const [lastCopiedId, setLastCopiedId] = useState<string | null>(null);
+  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [isStandalone, setIsStandalone] = useState(false);
   const restoreNotice = useRef<HTMLElement>(null);
   const endOfMessages = useRef<HTMLDivElement>(null);
   const composerInput = useRef<HTMLTextAreaElement>(null);
@@ -91,6 +98,29 @@ export default function Home() {
       setStorageWarning(true);
     }
   }, [chats]);
+
+  useEffect(() => {
+    const standalone = window.matchMedia("(display-mode: standalone)").matches
+      || Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
+    setIsStandalone(standalone);
+
+    const handleInstallPrompt = (event: Event) => {
+      event.preventDefault();
+      setInstallPrompt(event as BeforeInstallPromptEvent);
+    };
+    const handleInstalled = () => {
+      setInstallPrompt(null);
+      setIsStandalone(true);
+      toast.success("월드시드를 앱으로 설치했어요.");
+    };
+
+    window.addEventListener("beforeinstallprompt", handleInstallPrompt);
+    window.addEventListener("appinstalled", handleInstalled);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", handleInstallPrompt);
+      window.removeEventListener("appinstalled", handleInstalled);
+    };
+  }, []);
 
   useEffect(() => {
     const syncRestoreLock = (event: StorageEvent) => {
@@ -200,6 +230,21 @@ export default function Home() {
     setFavoritesOnly(false);
     setMobileSidebarOpen(false);
     toast.success("새 작업실을 만들었어요.");
+  };
+
+  const installApp = async () => {
+    if (isStandalone) {
+      toast.info("이미 앱으로 사용 중이에요.");
+      return;
+    }
+    if (!installPrompt) {
+      toast.info("브라우저 메뉴에서 ‘앱 설치’ 또는 ‘홈 화면에 추가’를 선택해 주세요.");
+      return;
+    }
+    await installPrompt.prompt();
+    const choice = await installPrompt.userChoice;
+    setInstallPrompt(null);
+    if (choice.outcome === "accepted") toast.success("홈 화면에서 바로 열 수 있어요.");
   };
 
   const addMessage = (chatId: string, message: WorldMessage) => {
@@ -413,6 +458,9 @@ export default function Home() {
           }}>
             <Archive size={15} /><span>ZIP 백업 / 복원</span>
           </button>
+          {!isStandalone && <button className="install-app-button" type="button" onClick={() => void installApp()}>
+            <Download size={15} /><span>{installPrompt ? "앱으로 설치" : "홈 화면에 추가"}</span><small>PWA</small>
+          </button>}
           <div className="local-storage-badge"><span className="status-pip" />이 기기에만 저장 중</div>
           <p>계정 없이 사용할 수 있어요.<br />다른 기기와는 동기화되지 않아요.</p>
           <span className="sidebar-version">세계관 씨앗 · 창작 작업실</span>

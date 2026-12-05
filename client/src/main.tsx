@@ -49,11 +49,21 @@ const trpcClient = trpc.createClient({
 const root = createRoot(document.getElementById("root")!);
 
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    void navigator.serviceWorker.register("/sw.js").catch(error => {
-      console.warn("[PWA] 서비스 워커를 등록하지 못했어요.", error);
+  if (import.meta.env.PROD) {
+    window.addEventListener("load", () => {
+      void navigator.serviceWorker.register("/sw.js").catch(error => {
+        console.warn("[PWA] 서비스 워커를 등록하지 못했어요.", error);
+      });
     });
-  });
+  } else {
+    // Preview/dev에서는 HMR 파일이 서비스 워커 캐시에 갇히지 않도록
+    // 같은 출처에 남아 있는 이전 등록을 정리합니다.
+    void navigator.serviceWorker.getRegistrations().then(registrations => {
+      registrations
+        .filter(registration => new URL(registration.scope).origin === window.location.origin)
+        .forEach(registration => void registration.unregister());
+    });
+  }
 }
 
 function renderApp() {

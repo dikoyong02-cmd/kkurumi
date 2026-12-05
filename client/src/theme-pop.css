@@ -657,14 +657,16 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 :root .primary-button:hover:not(:disabled) { background: #c4655a; border-color: var(--pop-line); transform: translateY(-2px); box-shadow: 0 6px 0 var(--pop-line); }
 :root .primary-button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--pop-line); }
 :root .new-chat-button, :root .theme-toggle, :root .favorites-filter-toggle, :root .classic-button, :root .header-action,
-:root .backup-open-button, :root .tools-dock-card { transition: transform .12s, box-shadow .12s, background .12s; }
+:root .backup-open-button, :root .install-app-button, :root .tools-dock-card { transition: transform .12s, box-shadow .12s, background .12s; }
 :root .new-chat-button { background: var(--pop-lime); color: var(--pop-ink); }
 :root .theme-toggle { background: var(--pop-sky); color: var(--pop-ink); }
 :root .backup-open-button { background: var(--pop-orange); color: var(--pop-ink); }
+:root .install-app-button { width: 100%; min-height: 34px; display: flex; align-items: center; gap: 8px; margin: 0 0 11px; padding: 5px 8px; border: 2px solid var(--pop-line); border-radius: 11px; color: var(--pop-ink); background: var(--pop-pink); font: 800 12px var(--pop-font-body); text-align: left; cursor: pointer; box-shadow: 0 3px 0 var(--pop-line); }
+:root .install-app-button small { margin-left: auto; padding: 2px 5px; border: 1px solid currentColor; border-radius: 999px; font-size: 9px; letter-spacing: .04em; opacity: .75; }
 :root .new-chat-button:hover, :root .theme-toggle:hover, :root .classic-button:hover, :root .header-action:hover:not(:disabled),
-:root .backup-open-button:hover, :root .tools-dock-card:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 5px 0 var(--pop-line); filter: brightness(1.04); }
+:root .backup-open-button:hover, :root .install-app-button:hover, :root .tools-dock-card:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 5px 0 var(--pop-line); filter: brightness(1.04); }
 :root .new-chat-button:active, :root .theme-toggle:active, :root .classic-button:active, :root .header-action:active:not(:disabled),
-:root .backup-open-button:active, :root .tools-dock-card:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 var(--pop-line); }
+:root .backup-open-button:active, :root .install-app-button:active, :root .tools-dock-card:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 var(--pop-line); }
 
 /* --- 우측 도구 카드: 칸마다 다른 색 --- */
 :root .tools-dock-card:not(.active):nth-child(5n+1) { background: var(--pop-sky); }
