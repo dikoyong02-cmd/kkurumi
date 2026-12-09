@@ -8,5 +8,6 @@
 - [x] 주제 돌림판에서 주제를 고르거나 무작위로 뽑아 입력창에 넣을 수 있어야 한다. 돌림판은 AI를 자동 호출하지 않는다.
 - [x] 채팅과 누적 기억을 AsyncStorage에 저장하고 기존 공개 `worldbuilding.reply` API를 호출해 AI 응답을 받을 수 있어야 한다.
 - [x] 모바일 프로젝트의 Expo Doctor와 TypeScript 검사를 통과한다.
-- [ ] Dashboard에서 Android AAB를 빌드하고 실제 Android 기기에서 설치를 확인한다.
+- [x] Expo `preview` 빌드 프로필에 Android APK 생성을 설정한다.
+- [ ] Dashboard에서 Android APK를 빌드하고 실제 Android 기기에서 설치를 확인한다.
 - [ ] Google Play Console 앱 등록, 스토어 설명·스크린샷·개인정보처리방침 입력과 최종 제출을 완료한다.
