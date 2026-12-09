@@ -2,7 +2,7 @@
 
 ## 29. Expo Android 앱 MVP
 
-- [x] `mobile/`에 Expo SDK 58 네이티브 앱을 만들고 앱 이름을 `월드시드 창작 작업실`, Android 패키지 ID를 `com.worldseed.creative`로 설정한다.
+- [x] `mobile/`에 Expo SDK 58 네이티브 앱을 만들고 앱 이름을 `꾸러미`, Android 패키지 ID를 `com.worldseed.creative`로 설정한다.
 - [x] 기존 삼각형 마스코트를 Android 아이콘·스플래시·favicon 자산으로 연결하고 팝 스티커 색상과 세로형 모바일 레이아웃을 적용한다.
 - [x] 로그인 없이 세계관 작업실을 만들고 장르·초기 설정을 입력할 수 있어야 한다.
 - [x] 주제 돌림판에서 주제를 고르거나 무작위로 뽑아 입력창에 넣을 수 있어야 한다. 돌림판은 AI를 자동 호출하지 않는다.

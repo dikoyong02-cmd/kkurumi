@@ -2,7 +2,7 @@
 
 ## Expo 네이티브 모바일 앱 전환
 
-- 웹 프로젝트와 분리된 `mobile/` Expo SDK 58 앱을 둔다. 앱 이름은 `월드시드 창작 작업실`, Android 패키지 ID는 `com.worldseed.creative`로 설정한다.
+- 웹 프로젝트와 분리된 `mobile/` Expo SDK 58 앱을 둔다. 앱 이름은 `꾸러미`, Android 패키지 ID는 `com.worldseed.creative`로 설정한다.
 - 첫 모바일 버전은 기존 제품의 핵심 흐름인 온보딩, 세계관 작업실, 주제 돌림판, 기기 내 채팅 저장, 로그인 없는 `worldbuilding.reply` AI 응답을 세로 화면에 맞게 제공한다.
 - 디자인은 기존 팝 스티커 팔레트와 삼각형 마스코트를 유지하고, 한 손 조작을 위해 큰 입력창·명확한 하단 전송 버튼·바텀시트형 돌림판을 사용한다.
 - Android AAB 빌드는 Expo/EAS 기반의 관리형 빌드 절차로 처리한다. 현재 실행 환경에서 네이티브 릴리스 빌드를 직접 수행하지 않고, 체크포인트 이후 Dashboard의 Android AAB 빌드와 Google Play Console 업로드를 사용한다.

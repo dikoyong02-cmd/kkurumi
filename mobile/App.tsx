@@ -144,7 +144,7 @@ export default function App() {
         <View style={styles.header}>
           <View style={styles.brandRow}>
             <Image source={MASCOT} style={styles.brandIcon} />
-            <View><Text style={styles.brand}>worldseed</Text><Text style={styles.brandSub}>창작의 작은 씨앗</Text></View>
+            <View><Text style={styles.brand}>꾸러미</Text><Text style={styles.brandSub}>창작의 작은 씨앗</Text></View>
           </View>
           {chat && <Pressable style={styles.headerButton} onPress={() => setRouletteOpen(true)}><Text style={styles.headerButtonText}>주제 돌림판</Text></Pressable>}
         </View>
