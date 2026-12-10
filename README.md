@@ -31,3 +31,5 @@ https://worldseed-eeyawptr.manus.space/
 + In other words, it uses the exact same link as the kkurumi!
 
 To install it as an app, you can use the "Install page as an app" option in Chrome (I'm not sure about other browsers).
+
+((Since the language patch has not been properly applied, please write in Korean for the time being. I apologize.))
