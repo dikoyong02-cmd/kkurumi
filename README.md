@@ -1,4 +1,4 @@
-# 꾸러미
+# 꾸러미 kkurumi
 
 I would like to offer my sincere apologies regarding this app. This is a test application that utilizes Manus AI. To prevent excessive AI usage, I have designed it to limit the number of image generations and instead encourage users to describe their ideas through text to produce results.
 
@@ -22,3 +22,12 @@ Start with the Webdev skill's default-template guide. Platform login, storage, p
 `server/_core/publicConfig.ts` exposes only named public runtime values. Private keys stay server-side. The platform serves managed `/manus-storage/` assets; the application does not register a second proxy.
 
 Platform configuration is readable and editable through `webdev.config`. Default settings are initial values, not enforced constraints. The agent may modify the files, commands and configuration or follow the flexible guide for another stack.
+
+## Link and app
+
+https://worldseed-eeyawptr.manus.space/
+
+(manus It is difficult to change the links in the free version.)
++ In other words, it uses the exact same link as the kkurumi!
+
+To install it as an app, you can use the "Install page as an app" option in Chrome (I'm not sure about other browsers).
