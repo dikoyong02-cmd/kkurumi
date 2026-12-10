@@ -14,6 +14,7 @@ import SetupWizard from "@/components/SetupWizard";
 import WorldbuildingBackupDialog from "@/components/WorldbuildingBackupDialog";
 import TopicRouletteWindow from "@/components/TopicRouletteWindow";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { isWorldseedRestoreInProgress, WORLDSEED_RESTORE_ACTIVE, WORLDSEED_RESTORE_MARKER_KEY } from "@/lib/backup-restore-state";
 import { buildConversationInput } from "@/lib/worldbuilding-api";
 import { buildHandoffPrompt, buildWorldSummary } from "@/lib/worldbuilding-format";
@@ -63,6 +64,7 @@ function makeTitle(message: string) {
 
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
+  const { uiLanguage, setUiLanguage, labels, copy } = useLanguage();
   const [initialChats] = useState(() => loadWorldChats());
   const [chats, setChats] = useState<WorldChat[]>(initialChats);
   const [activeChatId, setActiveChatId] = useState<string | null>(initialChats[0]?.id ?? null);
@@ -427,10 +429,10 @@ export default function Home() {
       <aside className={`sidebar ${mobileSidebarOpen ? "mobile-open" : ""}`} inert={otherTabRestore} aria-hidden={otherTabRestore}>
         <div className="brand-row">
           <div className="brand-mark"><WorldseedMascot /></div>
-          <div className="brand-copy"><strong>꾸러미</strong><span>창작의 작은 씨앗</span></div>
+          <div className="brand-copy"><strong>꾸러미</strong><span>{copy.appTagline}</span></div>
           <button className="icon-button sidebar-close" aria-label="메뉴 닫기" onClick={() => setMobileSidebarOpen(false)}><X size={18} /></button>
         </div>
-        <button className="new-chat-button" onClick={() => { if (!flushActiveWiki()) return; setSetupOpen(true); setMobileSidebarOpen(false); setShowMindmap(false); setProductionPlannerOpen(false); setActiveView("chat"); setFavoritesOnly(false); }}><Plus size={18} /><span>새 세계관 채팅</span><span className="new-chat-shortcut">새 시작</span></button>
+        <button className="new-chat-button" onClick={() => { if (!flushActiveWiki()) return; setSetupOpen(true); setMobileSidebarOpen(false); setShowMindmap(false); setProductionPlannerOpen(false); setActiveView("chat"); setFavoritesOnly(false); }}><Plus size={18} /><span>{copy.newChat}</span><span className="new-chat-shortcut">{copy.newWorld}</span></button>
         <div className="sidebar-section-title"><span>{favoritesOnly ? "즐겨찾기" : "내 작업실"}</span><button type="button" className={`favorites-filter-toggle ${favoritesOnly ? "active" : ""}`} aria-pressed={favoritesOnly} aria-label={favoritesOnly ? "전체 채팅 보기" : "즐겨찾기한 채팅만 보기"} onClick={() => setFavoritesOnly(value => !value)}><Bookmark size={12} /><span>{favoritesOnly ? "전체" : "즐겨찾기"}</span></button><span className="chat-count">{favoritesOnly ? favoriteCount : chats.length}</span></div>
         <div className="chat-list">
           {visibleChats.length === 0 ? <div className="sidebar-empty"><Bookmark size={19} /><p>{favoritesOnly ? <>즐겨찾기한 채팅이 없어요.<br />목록에서 책갈피를 눌러 저장해 보세요.</> : <>아직 저장된 세계가 없어요.<br />첫 작업실을 열어보세요.</>}</p>{favoritesOnly && <button type="button" className="quiet-button" onClick={() => setFavoritesOnly(false)}>전체 채팅 보기</button>}</div> : visibleChats.map(chat => (
@@ -469,11 +471,14 @@ export default function Home() {
 
       <main className="workspace" inert={otherTabRestore} aria-hidden={otherTabRestore}>
         <header className="workspace-header">
-          <div className="header-left"><button className="icon-button mobile-menu" aria-label="메뉴 열기" onClick={() => setMobileSidebarOpen(true)}><Menu size={20} /></button><div className="breadcrumb"><span>작업실</span><span className="breadcrumb-sep">/</span><strong>{activeView === "roulette" ? "주제 돌림판" : setupOpen ? "새 세계관" : activeChat?.title ?? "시작하기"}</strong></div></div>
-          {activeChat && !setupOpen && <div className="header-actions">
-            <div className="level-control" title={involvementDescriptions[activeChat.involvement]}><span>도움 수준</span><select aria-label={`도움 수준: ${involvementDescriptions[activeChat.involvement]}`} value={activeChat.involvement} disabled={!!busyChatId} onChange={event => activeChanged(event.target.value as Involvement)}><option value="minimal">최소 개입</option><option value="detailed">세부 제안</option><option value="draft">초안 제안</option></select><ChevronDown className="level-chevron" size={13} /></div>
-            <label className="language-control"><Languages size={14} /><span className="sr-only">AI 응답 언어</span><select aria-label="AI 응답 언어 선택" value={replyLanguage} onChange={event => setReplyLanguage(event.target.value as ReplyLanguage)}>{(Object.keys(replyLanguageLabels) as ReplyLanguage[]).map(language => <option key={language} value={language}>{replyLanguageLabels[language]}</option>)}</select></label>
-          </div>}
+          <div className="header-left"><button className="icon-button mobile-menu" aria-label="메뉴 열기" onClick={() => setMobileSidebarOpen(true)}><Menu size={20} /></button><div className="breadcrumb"><span>{copy.workspace}</span><span className="breadcrumb-sep">/</span><strong>{activeView === "roulette" ? copy.roulette : setupOpen ? copy.newWorld : activeChat?.title ?? copy.chat}</strong></div></div>
+          <div className="header-actions">
+            <label className="language-control ui-language-control"><Languages size={14} /><span className="sr-only">{copy.screenLanguage}</span><select aria-label={copy.screenLanguage} value={uiLanguage} onChange={event => setUiLanguage(event.target.value as ReplyLanguage)}>{(Object.keys(labels) as ReplyLanguage[]).map(language => <option key={language} value={language}>{labels[language]}</option>)}</select></label>
+          {activeChat && !setupOpen && <>
+            <div className="level-control" title={involvementDescriptions[activeChat.involvement]}><span>{copy.helpLevel}</span><select aria-label={`${copy.helpLevel}: ${involvementDescriptions[activeChat.involvement]}`} value={activeChat.involvement} disabled={!!busyChatId} onChange={event => activeChanged(event.target.value as Involvement)}><option value="minimal">최소 개입</option><option value="detailed">세부 제안</option><option value="draft">초안 제안</option></select><ChevronDown className="level-chevron" size={13} /></div>
+            <label className="language-control"><Languages size={14} /><span className="sr-only">{copy.responseLanguage}</span><select aria-label={copy.responseLanguage} value={replyLanguage} onChange={event => setReplyLanguage(event.target.value as ReplyLanguage)}>{(Object.keys(replyLanguageLabels) as ReplyLanguage[]).map(language => <option key={language} value={language}>{replyLanguageLabels[language]}</option>)}</select></label>
+          </>}
+          </div>
         </header>
 
         {backupOpen && <WorldbuildingBackupDialog onClose={() => setBackupOpen(false)} onRestored={() => window.location.reload()} />}

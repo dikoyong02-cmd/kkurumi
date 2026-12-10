@@ -15,6 +15,7 @@ import {
   type WorldChat,
   createId,
 } from "@/lib/worldbuilding-storage";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const MASCOT_IMAGE = "/manus-storage/async-images/SG61sh8mqLKRpdyrVrDqJZ/image-1.webp";
 
@@ -39,6 +40,7 @@ export default function SetupWizard({
   onCancel,
   canCancel,
 }: SetupWizardProps) {
+  const { uiLanguage, copy } = useLanguage();
   const [mode, setMode] = useState<"existing" | "new" | null>(null);
   const [step, setStep] = useState<1 | 2>(1);
   const [lore, setLore] = useState("");
@@ -129,11 +131,11 @@ export default function SetupWizard({
     <section className="setup-shell" aria-label="새 세계관 채팅 만들기">
       <div className="setup-topline">
         <span className="eyebrow">
-          <Leaf size={15} /> 꾸러미 · 새 작업실
+          <Leaf size={15} /> 꾸러미 · {copy.newWorld}
         </span>
         {canCancel && (
           <button className="quiet-button" onClick={onCancel}>
-            돌아가기
+            {uiLanguage === "en" ? "Back" : uiLanguage === "ja" ? "戻る" : uiLanguage === "zh" ? "返回" : "돌아가기"}
           </button>
         )}
       </div>
@@ -141,14 +143,14 @@ export default function SetupWizard({
         <div className="seed-emblem">
           <img className="worldseed-mascot" src={MASCOT_IMAGE} alt="꾸러미 마스코트" />
         </div>
-        <p className="eyebrow">작은 씨앗에서 시작해요</p>
+        <p className="eyebrow">{uiLanguage === "en" ? "Start with a small seed" : uiLanguage === "ja" ? "小さな種から始めましょう" : uiLanguage === "zh" ? "从一颗小种子开始" : "작은 씨앗에서 시작해요"}</p>
         <h1>
-          어떤 세계를
+          {uiLanguage === "en" ? "What world" : uiLanguage === "ja" ? "どんな世界を" : uiLanguage === "zh" ? "想一起探索" : "어떤 세계를"}
           <br />
-          <em>함께 살펴볼까요?</em>
+          <em>{uiLanguage === "en" ? "shall we explore?" : uiLanguage === "ja" ? "一緒に見てみますか？" : uiLanguage === "zh" ? "一起探索呢？" : "함께 살펴볼까요?"}</em>
         </h1>
         <p className="setup-lede">
-          이미 만든 설정은 그대로 존중하고, 아직 비워둔 곳은 비워둔 채로 둘게요.
+          {uiLanguage === "en" ? "Your existing settings stay yours, and blank spaces can remain blank." : uiLanguage === "ja" ? "決めた設定は尊重し、空白は空白のまま残します。" : uiLanguage === "zh" ? "我们会尊重已有设定，也会让空白保持空白。" : "이미 만든 설정은 그대로 존중하고, 아직 비워둔 곳은 비워둔 채로 둘게요."}
         </p>
       </div>
 
@@ -191,7 +193,7 @@ export default function SetupWizard({
           <div className="card-title-row">
             <div>
               <span className="section-kicker">1단계</span>
-              <h2>출발점을 골라주세요</h2>
+              <h2>{uiLanguage === "en" ? "Choose a starting point" : uiLanguage === "ja" ? "出発点を選びましょう" : uiLanguage === "zh" ? "选择一个起点" : "출발점을 골라주세요"}</h2>
             </div>
             <BookOpen className="muted-icon" size={20} />
           </div>
@@ -211,8 +213,8 @@ export default function SetupWizard({
                 <BookOpen size={18} />
               </span>
               <span>
-                <strong>설정이 있어요</strong>
-                <small>기존 세계관을 이어서 작업</small>
+                <strong>{uiLanguage === "en" ? "I have settings" : uiLanguage === "ja" ? "設定があります" : uiLanguage === "zh" ? "已有设定" : "설정이 있어요"}</strong>
+                <small>{uiLanguage === "en" ? "Continue an existing world" : uiLanguage === "ja" ? "既存の世界観を続ける" : uiLanguage === "zh" ? "继续已有世界观" : "기존 세계관을 이어서 작업"}</small>
               </span>
               {mode === "existing" && (
                 <Check className="choice-check" size={18} />
@@ -226,8 +228,8 @@ export default function SetupWizard({
                 <Sparkles size={18} />
               </span>
               <span>
-                <strong>새로 시작할래요</strong>
-                <small>장르의 첫 씨앗부터 선택</small>
+                <strong>{uiLanguage === "en" ? "Start fresh" : uiLanguage === "ja" ? "新しく始める" : uiLanguage === "zh" ? "重新开始" : "새로 시작할래요"}</strong>
+                <small>{uiLanguage === "en" ? "Choose the first genre seed" : uiLanguage === "ja" ? "ジャンルの最初の種を選ぶ" : uiLanguage === "zh" ? "选择第一个类型种子" : "장르의 첫 씨앗부터 선택"}</small>
               </span>
               {mode === "new" && <Check className="choice-check" size={18} />}
             </button>
