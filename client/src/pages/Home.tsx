@@ -28,7 +28,7 @@ import { replyLanguageLabels, type ReplyLanguage } from "@shared/worldbuilding-l
 const ReactMarkdown = lazy(() => import("react-markdown").then(module => ({ default: module.default })));
 const MASCOT_IMAGE = "/manus-storage/async-images/SG61sh8mqLKRpdyrVrDqJZ/image-1.webp";
 
-function WorldseedMascot({ className = "", alt = "월드시드 마스코트" }: { className?: string; alt?: string }) {
+function WorldseedMascot({ className = "", alt = "꾸러미 마스코트" }: { className?: string; alt?: string }) {
   return <img className={`worldseed-mascot ${className}`.trim()} src={MASCOT_IMAGE} alt={alt} />;
 }
 
@@ -427,7 +427,7 @@ export default function Home() {
       <aside className={`sidebar ${mobileSidebarOpen ? "mobile-open" : ""}`} inert={otherTabRestore} aria-hidden={otherTabRestore}>
         <div className="brand-row">
           <div className="brand-mark"><WorldseedMascot /></div>
-          <div className="brand-copy"><strong>worldseed</strong><span>창작의 작은 씨앗</span></div>
+          <div className="brand-copy"><strong>꾸러미</strong><span>창작의 작은 씨앗</span></div>
           <button className="icon-button sidebar-close" aria-label="메뉴 닫기" onClick={() => setMobileSidebarOpen(false)}><X size={18} /></button>
         </div>
         <button className="new-chat-button" onClick={() => { if (!flushActiveWiki()) return; setSetupOpen(true); setMobileSidebarOpen(false); setShowMindmap(false); setProductionPlannerOpen(false); setActiveView("chat"); setFavoritesOnly(false); }}><Plus size={18} /><span>새 세계관 채팅</span><span className="new-chat-shortcut">새 시작</span></button>

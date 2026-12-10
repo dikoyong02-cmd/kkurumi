@@ -129,7 +129,7 @@ export default function SetupWizard({
     <section className="setup-shell" aria-label="새 세계관 채팅 만들기">
       <div className="setup-topline">
         <span className="eyebrow">
-          <Leaf size={15} /> WORLDSEED · 새 작업실
+          <Leaf size={15} /> 꾸러미 · 새 작업실
         </span>
         {canCancel && (
           <button className="quiet-button" onClick={onCancel}>
@@ -139,7 +139,7 @@ export default function SetupWizard({
       </div>
       <div className="setup-heading">
         <div className="seed-emblem">
-          <img className="worldseed-mascot" src={MASCOT_IMAGE} alt="월드시드 마스코트" />
+          <img className="worldseed-mascot" src={MASCOT_IMAGE} alt="꾸러미 마스코트" />
         </div>
         <p className="eyebrow">작은 씨앗에서 시작해요</p>
         <h1>
