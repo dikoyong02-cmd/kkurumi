@@ -53,6 +53,7 @@ export default function SetupWizard({
   const chooseMode = (nextMode: "existing" | "new") => {
     setMode(nextMode);
     setStep(1);
+    setInvolvement(nextMode === "new" ? "draft" : null);
   };
 
   const toggleGenre = (genre: string) => {
@@ -199,8 +200,13 @@ export default function SetupWizard({
           </div>
           <p className="setup-prompt">
             <strong>
-              이미 짜둔 세계관 설정 글이 있다면 붙여넣어 주시고, 없다면 위 장르
-              중 관심 가는 것을 고르거나 자유롭게 말씀해주세요!
+              {uiLanguage === "en"
+                ? "If you already have worldbuilding notes, paste them here. Otherwise, choose a genre above or tell us what you have in mind!"
+                : uiLanguage === "ja"
+                  ? "すでに世界観の設定があれば貼り付けてください。なければ上のジャンルから選ぶか、自由に話してください！"
+                  : uiLanguage === "zh"
+                    ? "如果已经有世界观设定，请粘贴到这里；如果没有，可以选择上面的类型或自由描述！"
+                    : "이미 짜둔 세계관 설정 글이 있다면 붙여넣어 주시고, 없다면 위 장르 중 관심 가는 것을 고르거나 자유롭게 말씀해주세요!"}
             </strong>
           </p>
 
@@ -238,24 +244,24 @@ export default function SetupWizard({
           {mode === "existing" && (
             <div className="input-stack reveal-in">
               <label className="field-label" htmlFor="lore-input">
-                기존 세계관 설정 <span>원문을 그대로 붙여넣어 주세요</span>
+                {uiLanguage === "en" ? "Existing worldbuilding settings" : uiLanguage === "ja" ? "既存の世界観設定" : uiLanguage === "zh" ? "已有世界观设定" : "기존 세계관 설정"} <span>{uiLanguage === "en" ? "Paste the original text as-is" : uiLanguage === "ja" ? "原文をそのまま貼り付けてください" : uiLanguage === "zh" ? "请原样粘贴原文" : "원문을 그대로 붙여넣어 주세요"}</span>
               </label>
               <textarea
                 id="lore-input"
                 className="text-field lore-field"
                 value={lore}
                 onChange={event => setLore(event.target.value)}
-                placeholder="이미 정해둔 설정을 자유롭게 붙여넣어 주세요. 아직 정하지 않은 부분은 따로 표시해 두셔도 좋아요."
+                placeholder={uiLanguage === "en" ? "Paste your existing settings freely. You can mark anything you have not decided yet." : uiLanguage === "ja" ? "決めた設定を自由に貼り付けてください。未定の部分は別に印を付けても構いません。" : uiLanguage === "zh" ? "请自由粘贴已有设定。尚未决定的部分也可以单独标记。" : "이미 정해둔 설정을 자유롭게 붙여넣어 주세요. 아직 정하지 않은 부분은 따로 표시해 두셔도 좋아요."}
               />
               <label className="field-label" htmlFor="existing-genre">
-                장르 <span>선택 입력 · 여러 장르라면 쉼표로 구분</span>
+                {uiLanguage === "en" ? "Genre" : uiLanguage === "ja" ? "ジャンル" : uiLanguage === "zh" ? "类型" : "장르"} <span>{uiLanguage === "en" ? "Optional · separate multiple genres with commas" : uiLanguage === "ja" ? "任意入力 · 複数はカンマで区切る" : uiLanguage === "zh" ? "可选 · 多个类型请用逗号分隔" : "선택 입력 · 여러 장르라면 쉼표로 구분"}</span>
               </label>
               <input
                 id="existing-genre"
                 className="text-field"
                 value={existingGenre}
                 onChange={event => setExistingGenre(event.target.value)}
-                placeholder="예: 다크판타지, 미스터리"
+                placeholder={uiLanguage === "en" ? "e.g. dark fantasy, mystery" : uiLanguage === "ja" ? "例：ダークファンタジー、ミステリー" : uiLanguage === "zh" ? "例：黑暗奇幻、悬疑" : "예: 다크판타지, 미스터리"}
               />
               <fieldset className="existing-level-picker">
                 <legend className="field-label">
@@ -377,7 +383,7 @@ export default function SetupWizard({
             함께할게요.
           </p>
           <div className="participation-options">
-            {(["minimal", "detailed", "draft"] as Involvement[]).map(
+            {(mode === "new" ? (["draft"] as Involvement[]) : (["minimal", "detailed", "draft"] as Involvement[])).map(
               (level, index) => (
                 <button
                   key={level}
@@ -397,7 +403,16 @@ export default function SetupWizard({
               )
             )}
           </div>
-          <div className="boundary-note">
+          {mode === "new" && (
+            <div className="boundary-note">
+              <span className="boundary-dot" />
+              <p>
+                <strong>{uiLanguage === "en" ? "New worlds use draft suggestions only." : uiLanguage === "ja" ? "新しい世界観では初稿提案のみ利用できます。" : uiLanguage === "zh" ? "新世界观只能使用初稿建议。" : "새로 시작하는 세계관은 초안 제안만 사용해요."}</strong>{" "}
+                {uiLanguage === "en" ? "Once you have established settings, you can start another chat with a lighter level of help." : uiLanguage === "ja" ? "設定ができたら、より控えめなサポートで新しいチャットを始められます。" : uiLanguage === "zh" ? "设定完成后，可以用更少的帮助程度开始新的对话。" : "설정이 구체화되면 더 적은 도움 수준으로 새 채팅을 시작할 수 있어요."}
+              </p>
+            </div>
+          )}
+          {mode !== "new" && <div className="boundary-note">
             <span className="boundary-dot" />
             <p>
               <strong>최소 개입은 글 씨앗만</strong>, 세부 제안은 설명용 그림과
@@ -406,7 +421,7 @@ export default function SetupWizard({
               콘티·소설·대본 등)를 쓸 수 있지만 실제 그림·영상 파일을 만들지는
               않아요.
             </p>
-          </div>
+          </div>}
           <div className="setup-actions">
             <button
               className="quiet-button back-button"
