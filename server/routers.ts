@@ -28,6 +28,8 @@ import {
   parseConflictReview,
 } from "./worldbuilding-conflicts";
 
+const WORLD_CHAT_MODEL = "gemini-3.5-flash-lite";
+
 const conversationMessage = z.object({
   role: z.enum(["user", "assistant"]),
   content: z.string().min(1).max(32_000),
@@ -89,6 +91,7 @@ export const appRouter = router({
       let raw = "";
       try {
         const result = await invokeLLM({
+          model: WORLD_CHAT_MODEL,
           messages: [
             { role: "system", content: worldbuildingSystemPrompt },
             { role: "system", content: context },
