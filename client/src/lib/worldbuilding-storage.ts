@@ -298,9 +298,9 @@ export const involvementLabels: Record<Involvement, string> = {
 
 export const involvementDescriptions: Record<Involvement, string> = {
   minimal:
-    "막힌 지점에만 간결한 글 씨앗으로 돕고 대사나 완성 초안은 쓰지 않습니다.",
+    "작품에 설정이 구체적으로 짜여 있다면 간단한 단어 키워드를 추천합니다.",
   detailed:
-    "큰 틀 안에서 세부 아이디어와 요청 시 한 줄 대사 예시를 최대 2개 제안합니다. 완성 장면·대본은 쓰지 않습니다.",
+    "설정·스토리·세계관이 조금 부족할 때 간단한 대사나 상황을 추천합니다.",
   draft:
     "요청한 범위의 완성형 텍스트 초안(웹툰 콘티·소설·영상 대본 등)을 씁니다. 그림·영상 파일은 만들지 않고 초안 설정은 기억장에 자동 반영하지 않습니다.",
 };

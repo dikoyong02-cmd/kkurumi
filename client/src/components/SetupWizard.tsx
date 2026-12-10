@@ -273,8 +273,8 @@ export default function SetupWizard({
                         <strong>{involvementLabels[level]}</strong>
                         <small>
                           {level === "minimal"
-                            ? "글로만 작은 씨앗을 제안해요. 대사나 완성 초안은 만들지 않아요."
-                            : "설명용 그림과 짧은 대사 예시(최대 2개)는 가능하지만 완성 장면·대본은 만들지 않아요."}
+                            ? "설정이 구체적으로 짜여 있다면 간단한 단어 키워드를 추천해요."
+                            : "설정·스토리·세계관이 조금 부족할 때 간단한 대사나 상황을 추천해요."}
                         </small>
                       </span>
                       {involvement === level && (
