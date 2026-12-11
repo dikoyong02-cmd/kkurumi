@@ -119,8 +119,12 @@ export default function SetupWizard({
         {
           id: createId(),
           role: "assistant",
-          content:
-            "좋아요. 이 세계관의 빈칸은 함부로 채우지 않고, 창작의 주도권을 남겨둘게요. 지금 가장 막히거나 가볍게 살펴보고 싶은 지점이 있나요? 소재가 필요하면 작은 씨앗부터 함께 찾아볼 수 있어요.",
+          content: ({
+            ko: "좋아요. 이 세계관의 빈칸은 함부로 채우지 않고, 창작의 주도권을 남겨둘게요. 지금 가장 막히거나 가볍게 살펴보고 싶은 지점이 있나요? 소재가 필요하면 작은 씨앗부터 함께 찾아볼 수 있어요.",
+            en: "Great. I’ll leave open spaces in your world untouched and keep the creative choices yours. What would you like to explore first? If you need inspiration, we can start with a small idea seed.",
+            ja: "いいですね。この世界観の空白は勝手に埋めず、創作の主導権はあなたにお任せします。まず一緒に考えたいことはありますか？アイデアが必要なら、小さな種から探していきましょう。",
+            zh: "好的，我不会擅自填补这个世界观中的留白，创作主导权始终属于你。现在最想一起探索什么？如果需要灵感，我们可以从一颗小小的种子开始。",
+          } as const)[uiLanguage],
           createdAt: now,
         },
       ],

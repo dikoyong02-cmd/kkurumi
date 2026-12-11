@@ -11,6 +11,8 @@ import {
   RotateCcw,
   Search,
   X,
+  Archive,
+  ArchiveRestore,
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import type {
@@ -23,7 +25,10 @@ import type { ReplyLanguage } from "@shared/worldbuilding-language";
 import { replyLanguageLabels } from "@shared/worldbuilding-language";
 import "./WorldSettingToolsWindow.css";
 
-type SettingToolsTab = "unresolved" | "conflicts" | "history";
+type SettingToolsTab = "unresolved" | "conflicts" | "history" | "archive";
+type ArchivedSetting = { id: string; text: string; archivedAt: string };
+const archiveKey = (chatId: string) => `worldseed.abandoned-settings.${chatId}.v1`;
+function loadArchivedSettings(chatId: string): ArchivedSetting[] { try { const data = JSON.parse(localStorage.getItem(archiveKey(chatId)) || "[]"); return Array.isArray(data) ? data.filter(x => x && typeof x.id === "string" && typeof x.text === "string") : []; } catch { return []; } }
 type ReviewSource = {
   id: string;
   type: "message";
@@ -110,6 +115,7 @@ export default function WorldSettingToolsWindow({
 }: WorldSettingToolsWindowProps) {
   const [activeTab, setActiveTab] = useState<SettingToolsTab>("unresolved");
   const [newUnresolved, setNewUnresolved] = useState("");
+  const [archived, setArchived] = useState<ArchivedSetting[]>(() => loadArchivedSettings(chat.id));
   const [conflictChoices, setConflictChoices] = useState<
     Record<string, string>
   >({});
@@ -205,11 +211,22 @@ export default function WorldSettingToolsWindow({
   };
 
   const resolveUnresolved = (index: number) => {
+    const item = unresolved[index];
+    if (!item || !window.confirm(`“${item}” 항목을 미정 목록에서 제거할까요? 원문은 바뀌지 않으며, 복구할 수 있도록 버려진 설정 보관함에 보존됩니다.`)) return;
     const next = unresolved.filter((_, itemIndex) => itemIndex !== index);
-    onMemoryChange(
-      { ...chat.memory, unresolved: next },
-      "보관함의 미정 설정을 직접 해결 처리"
-    );
+    const archive = [...archived, { id: crypto.randomUUID(), text: item, archivedAt: new Date().toISOString() }];
+    setArchived(archive);
+    try { localStorage.setItem(archiveKey(chat.id), JSON.stringify(archive)); } catch { window.alert("보관함에 저장하지 못해 미정 항목을 그대로 두었습니다."); return; }
+    onMemoryChange({ ...chat.memory, unresolved: next }, "미정 설정을 버려진 설정 보관함으로 이동");
+  };
+  const restoreArchived = (item: ArchivedSetting) => {
+    if (unresolved.includes(item.text)) { window.alert("같은 문장이 이미 미정 보관함에 있어요. 중복 복구하지 않았습니다."); return; }
+    if (!window.confirm(`“${item.text}” 항목을 미정 보관함으로 복구할까요?`)) return;
+    if (unresolved.length >= MAX_MANUAL_UNRESOLVED) { window.alert("미정 보관함이 가득 찼어요."); return; }
+    const nextArchive = archived.filter(entry => entry.id !== item.id);
+    try { localStorage.setItem(archiveKey(chat.id), JSON.stringify(nextArchive)); } catch { window.alert("보관함을 갱신하지 못했어요."); return; }
+    setArchived(nextArchive);
+    onMemoryChange({ ...chat.memory, unresolved: [...unresolved, item.text] }, "버려진 설정을 미정 보관함으로 복구");
   };
 
   const runConflictReview = async () => {
@@ -374,6 +391,9 @@ export default function WorldSettingToolsWindow({
             onKeyDown={event => handleTabKeyDown(event, "history")}
           >
             <History size={14} /> 변경 이력
+          </button>
+          <button type="button" role="tab" id="setting-tab-archive" aria-selected={activeTab === "archive"} tabIndex={activeTab === "archive" ? 0 : -1} aria-controls="setting-panel-archive" onClick={() => setActiveTab("archive")}>
+            <Archive size={14} /> 버려진 설정 <span>{archived.length}</span>
           </button>
         </div>
 
@@ -727,6 +747,10 @@ export default function WorldSettingToolsWindow({
                 </p>
               </div>
             )}
+          </section>
+          <section id="setting-panel-archive" role="tabpanel" aria-labelledby="setting-tab-archive" hidden={activeTab !== "archive"} tabIndex={0} className="setting-tools-panel">
+            <div className="setting-panel-heading"><span className="setting-panel-icon"><Archive size={16}/></span><div><h2>버려진 설정 보관함</h2><p>미정 목록에서 제거한 설정을 복구할 수 있도록 이 기기에 보관합니다. 대화 원문은 수정하지 않아요.</p></div></div>
+            {archived.length ? <ul className="unresolved-list">{[...archived].reverse().map(item => <li key={item.id}><p>{item.text}</p><div><small>{formatDate(item.archivedAt)}</small><button type="button" className="setting-tool-link" onClick={() => restoreArchived(item)}><ArchiveRestore size={13}/> 미정 보관함으로 복구</button></div></li>)}</ul> : <div className="setting-empty-state"><Archive size={20}/><strong>보관된 설정이 없어요</strong><p>미정 보관함에서 해결 처리한 항목이 여기에 남습니다.</p></div>}
           </section>
         </div>
         <footer className="setting-tools-footer">
