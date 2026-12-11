@@ -25,7 +25,7 @@ Platform configuration is readable and editable through `webdev.config`. Default
 
 ## Link and app
 
-https://worldseed-eeyawptr.manus.space/
+https://kkurumi-ifkceltk.manus.space/
 
 (manus It is difficult to change the links in the free version.)
 + In other words, it uses the exact same link as the kkurumi!
