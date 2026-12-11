@@ -8,7 +8,7 @@ You can find details about the features within the app or on the website. Please
 
 It’s completely free—I have no intention of charging for it, haha! Thank you for taking the time to read this.
 
-## Development
+## Development (manus)
 
 React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
 
