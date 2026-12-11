@@ -1,12 +1,13 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import {
   Archive, ArrowDown, Bookmark, BookOpen, Check, ChevronDown, Copy, Dices, Download, FileText, Leaf, Menu, MessageCircle,
-  Film, HelpCircle, Languages, Moon, Network, Plus, Search, Send, Sparkles, Sun, Trash2, X,
+  Film, HelpCircle, Languages, Map as MapIcon, Moon, Network, Plus, Search, Send, Sparkles, Sun, Trash2, X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
 import FeatureGuideWindow from "@/components/FeatureGuideWindow";
 import MindmapWindow from "@/components/MindmapWindow";
+import MapMakerWindow from "@/components/MapMakerWindow";
 import ProductionPlannerWindow from "@/components/ProductionPlannerWindow";
 import WorldSettingToolsWindow from "@/components/WorldSettingToolsWindow";
 import "@/components/LanguageControl.css";
@@ -74,6 +75,7 @@ export default function Home() {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [showLore, setShowLore] = useState(false);
   const [showMindmap, setShowMindmap] = useState(false);
+  const [mapMakerOpen, setMapMakerOpen] = useState(false);
   const [productionPlannerOpen, setProductionPlannerOpen] = useState(false);
   const [worldSettingsOpen, setWorldSettingsOpen] = useState(false);
   const [featureGuideOpen, setFeatureGuideOpen] = useState(false);
@@ -484,6 +486,7 @@ export default function Home() {
         {backupOpen && <WorldbuildingBackupDialog onClose={() => setBackupOpen(false)} onRestored={() => window.location.reload()} />}
 
         {featureGuideOpen && <FeatureGuideWindow onClose={() => setFeatureGuideOpen(false)} />}
+        {mapMakerOpen && activeChat && !setupOpen && activeView === "chat" && <MapMakerWindow chat={activeChat} onClose={() => setMapMakerOpen(false)} />}
         {showMindmap && activeChat && !setupOpen && activeView === "chat" && <MindmapWindow chat={activeChat} onClose={() => setShowMindmap(false)} onToggleAuto={() => handleToggleAutoMindmap(activeChat.id)} />}
         {productionPlannerOpen && activeChat && !setupOpen && activeView === "chat" && <ProductionPlannerWindow chat={activeChat} replyLanguage={replyLanguage} onClose={() => setProductionPlannerOpen(false)} />}
         {worldSettingsOpen && activeChat && !setupOpen && activeView === "chat" && <WorldSettingToolsWindow
@@ -543,6 +546,9 @@ export default function Home() {
           </button>
           <button type="button" className="tools-dock-card" disabled={toolsUnavailable} onClick={() => { if (!returnToChatView()) return; setShowLore(false); setShowMindmap(true); setProductionPlannerOpen(false); }}>
             <span className="tools-dock-icon"><Network size={17} /></span><span className="tools-dock-copy"><strong>마인드맵</strong><small>{toolsUnavailable ? "채팅을 만든 뒤 이용할 수 있어요" : activeChat?.autoMindmap ? "설정 관계 보기" : "자동 갱신 꺼짐"}</small></span><ChevronDown size={13} className="tools-dock-arrow" />
+          </button>
+          <button type="button" className="tools-dock-card" disabled={toolsUnavailable} onClick={() => { if (!returnToChatView()) return; setShowLore(false); setShowMindmap(false); setProductionPlannerOpen(false); setMapMakerOpen(true); }}>
+            <span className="tools-dock-icon"><MapIcon size={17} /></span><span className="tools-dock-copy"><strong>지도 제작</strong><small>장소 표시와 길 연결</small></span><ChevronDown size={13} className="tools-dock-arrow" />
           </button>
           <button type="button" className="tools-dock-card" disabled={toolsUnavailable} aria-label="영상·만화 연출 계획 열기" onClick={() => { if (!returnToChatView()) return; setShowLore(false); setShowMindmap(false); setProductionPlannerOpen(true); }}>
             <span className="tools-dock-icon"><Film size={17} /></span><span className="tools-dock-copy"><strong>연출 계획</strong><small>영상·만화 구성 메모</small></span><ChevronDown size={13} className="tools-dock-arrow" />
