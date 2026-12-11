@@ -25,7 +25,6 @@ import {
   createId, involvementDescriptions, involvementLabels, loadWorldChats, recordWorldSettingChange, saveWorldChats,
   type Involvement, type ReplyMode, type WorldChat, type WorldMessage, type WorldSettingHistoryEntry,
 } from "@/lib/worldbuilding-storage";
-import { replyLanguageLabels, type ReplyLanguage } from "@shared/worldbuilding-language";
 
 const ReactMarkdown = lazy(() => import("react-markdown").then(module => ({ default: module.default })));
 const MASCOT_IMAGE = "/manus-storage/async-images/SG61sh8mqLKRpdyrVrDqJZ/image-1.webp";
@@ -39,11 +38,13 @@ type BeforeInstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
 };
 
-const QUICK_PROMPTS = [
-  "이 세계관에 어울리는 소재 씨앗을 부탁해요",
-  "이미 정한 설정 안에서 막힌 부분을 같이 살펴봐줘",
-  "아직 비워둔 곳은 건드리지 않고 질문을 던져줘",
-];
+const QUICK_PROMPTS: Record<"ko" | "en" | "ja" | "zh", string[]> = {
+  ko: ["이 세계관에 어울리는 소재 씨앗을 부탁해요", "이미 정한 설정 안에서 막힌 부분을 같이 살펴봐줘", "아직 비워둔 곳은 건드리지 않고 질문을 던져줘"],
+  en: ["Suggest a small idea seed for this world.", "Help me explore a difficult part without changing established settings.", "Ask me questions without filling in any intentional blanks."],
+  ja: ["この世界観に合う小さなアイデアの種をください。", "確定した設定を変えずに、行き詰まった部分を一緒に考えてください。", "空白を埋めずに、考えるための質問をしてください。"],
+  zh: ["请为这个世界观提供一个小小的灵感种子。", "不要更改已确定的设定，帮我一起看看卡住的部分。", "不要填补留白，请提出一些引导我思考的问题。"],
+};
+
 
 const levelPhrases: Array<[RegExp, Involvement]> = [
   [/(?:관여도|개입\s*수준|도움\s*수준)\s*(?:을|를)?\s*최소\s*개입(?:으로|로)?\s*(?:바꿔|변경|전환|해줘|설정|진행)/, "minimal"],
@@ -55,7 +56,7 @@ const levelPhrases: Array<[RegExp, Involvement]> = [
 ];
 
 function formatTime(value: string) {
-  return new Intl.DateTimeFormat("ko-KR", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(value));
+  return new Intl.DateTimeFormat(document.documentElement.lang || "ko-KR", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(value));
 }
 
 function makeTitle(message: string) {
@@ -66,6 +67,7 @@ function makeTitle(message: string) {
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
   const { uiLanguage, setUiLanguage, labels, copy } = useLanguage();
+  const replyLanguage = uiLanguage;
   const [initialChats] = useState(() => loadWorldChats());
   const [chats, setChats] = useState<WorldChat[]>(initialChats);
   const [activeChatId, setActiveChatId] = useState<string | null>(initialChats[0]?.id ?? null);
@@ -80,7 +82,6 @@ export default function Home() {
   const [worldSettingsOpen, setWorldSettingsOpen] = useState(false);
   const [featureGuideOpen, setFeatureGuideOpen] = useState(false);
   const [sourceFocusId, setSourceFocusId] = useState<string | null>(null);
-  const [replyLanguage, setReplyLanguage] = useState<ReplyLanguage>("ko");
   const [activeView, setActiveView] = useState<"chat" | "roulette">("chat");
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
@@ -435,15 +436,15 @@ export default function Home() {
           <button className="icon-button sidebar-close" aria-label="메뉴 닫기" onClick={() => setMobileSidebarOpen(false)}><X size={18} /></button>
         </div>
         <button className="new-chat-button" onClick={() => { if (!flushActiveWiki()) return; setSetupOpen(true); setMobileSidebarOpen(false); setShowMindmap(false); setProductionPlannerOpen(false); setActiveView("chat"); setFavoritesOnly(false); }}><Plus size={18} /><span>{copy.newChat}</span><span className="new-chat-shortcut">{copy.newWorld}</span></button>
-        <div className="sidebar-section-title"><span>{favoritesOnly ? "즐겨찾기" : "내 작업실"}</span><button type="button" className={`favorites-filter-toggle ${favoritesOnly ? "active" : ""}`} aria-pressed={favoritesOnly} aria-label={favoritesOnly ? "전체 채팅 보기" : "즐겨찾기한 채팅만 보기"} onClick={() => setFavoritesOnly(value => !value)}><Bookmark size={12} /><span>{favoritesOnly ? "전체" : "즐겨찾기"}</span></button><span className="chat-count">{favoritesOnly ? favoriteCount : chats.length}</span></div>
+        <div className="sidebar-section-title"><span>{favoritesOnly ? "즐겨찾기" : "내 작업실"}</span><button type="button" className={`favorites-filter-toggle ${favoritesOnly ? "active" : ""}`} aria-pressed={favoritesOnly} aria-label={favoritesOnly ? "전체 채팅 보기" : "즐겨찾기한 채팅만 보기"} onClick={() => setFavoritesOnly(value => !value)}><Bookmark size={12} /><span>{favoritesOnly ? copy.all : copy.favorites}</span></button><span className="chat-count">{favoritesOnly ? favoriteCount : chats.length}</span></div>
         <div className="chat-list">
-          {visibleChats.length === 0 ? <div className="sidebar-empty"><Bookmark size={19} /><p>{favoritesOnly ? <>즐겨찾기한 채팅이 없어요.<br />목록에서 책갈피를 눌러 저장해 보세요.</> : <>아직 저장된 세계가 없어요.<br />첫 작업실을 열어보세요.</>}</p>{favoritesOnly && <button type="button" className="quiet-button" onClick={() => setFavoritesOnly(false)}>전체 채팅 보기</button>}</div> : visibleChats.map(chat => (
+          {visibleChats.length === 0 ? <div className="sidebar-empty"><Bookmark size={19} /><p>{favoritesOnly ? <>{copy.noFavorites}<br />{copy.chooseBookmark}</> : <>{copy.noWorlds}<br />{copy.firstWorkspace}</>}</p>{favoritesOnly && <button type="button" className="quiet-button" onClick={() => setFavoritesOnly(false)}>{copy.all} {copy.chat}</button>}</div> : visibleChats.map(chat => (
             <div key={chat.id} className={`chat-list-item ${chat.id === activeChatId && !setupOpen ? "active" : ""}`}>
               <button className="chat-select" onClick={() => { if (!flushActiveWiki()) return; setActiveChatId(chat.id); setSetupOpen(false); setMobileSidebarOpen(false); setShowLore(false); setShowMindmap(false); setProductionPlannerOpen(false); setActiveView("chat"); }}>
-                <span className="chat-item-icon"><MessageCircle size={16} /></span><span className="chat-item-copy"><strong>{chat.title}</strong><small>{chat.genre.slice(0, 2).join(" · ") || "세계관 작업"}</small></span>
+                <span className="chat-item-icon"><MessageCircle size={16} /></span><span className="chat-item-copy"><strong>{chat.title}</strong><small>{chat.genre.slice(0, 2).join(" · ") || copy.worldWork}</small></span>
               </button>
               <button type="button" className={`chat-favorite ${chat.favorite ? "is-favorite" : ""}`} aria-pressed={chat.favorite} aria-label={chat.favorite ? `${chat.title} 즐겨찾기 해제` : `${chat.title} 즐겨찾기 추가`} title={chat.favorite ? "즐겨찾기 해제" : "즐겨찾기 추가"} onClick={() => handleToggleFavorite(chat)}><Bookmark size={14} fill={chat.favorite ? "currentColor" : "none"} /></button>
-              <button className="chat-delete" aria-label={`${chat.title} 채팅 삭제`} title="이 채팅 삭제" onClick={() => void handleDeleteChat(chat)}><Trash2 size={15} /></button>
+              <button className="chat-delete" aria-label={`${chat.title} 채팅 삭제`} title={copy.deleteChat} onClick={() => void handleDeleteChat(chat)}><Trash2 size={15} /></button>
             </div>
           ))}
         </div>
@@ -452,7 +453,7 @@ export default function Home() {
             {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
             <span>{theme === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환"}</span>
           </button>
-          <button className="backup-open-button" type="button" aria-label="ZIP 백업 및 복원 열기" onClick={() => {
+          <button className="backup-open-button" type="button" aria-label={copy.backup} onClick={() => {
             if (!flushActiveWiki()) {
               toast.error("이전 위키 자료 변경을 저장하지 못해 ZIP 백업 창을 열지 않았어요.");
               return;
@@ -460,25 +461,25 @@ export default function Home() {
             setBackupOpen(true);
             setMobileSidebarOpen(false);
           }}>
-            <Archive size={15} /><span>ZIP 백업 / 복원</span>
+            <Archive size={15} /><span>{copy.backup}</span>
           </button>
           {!isStandalone && <button className="install-app-button" type="button" onClick={() => void installApp()}>
-            <Download size={15} /><span>{installPrompt ? "앱으로 설치" : "홈 화면에 추가"}</span><small>PWA</small>
+            <Download size={15} /><span>{installPrompt ? copy.install : copy.addHome}</span><small>PWA</small>
           </button>}
           <div className="local-storage-badge"><span className="status-pip" />이 기기에만 저장 중</div>
-          <p>계정 없이 사용할 수 있어요.<br />다른 기기와는 동기화되지 않아요.</p>
+          <p>{copy.noAccount}<br />{copy.noSync}</p>
           <span className="sidebar-version">세계관 씨앗 · 창작 작업실</span>
         </div>
       </aside>
 
       <main className="workspace" inert={otherTabRestore} aria-hidden={otherTabRestore}>
         <header className="workspace-header">
-          <div className="header-left"><button className="icon-button mobile-menu" aria-label="메뉴 열기" onClick={() => setMobileSidebarOpen(true)}><Menu size={20} /></button><div className="breadcrumb"><span>{copy.workspace}</span><span className="breadcrumb-sep">/</span><strong>{activeView === "roulette" ? copy.roulette : setupOpen ? copy.newWorld : activeChat?.title ?? copy.chat}</strong></div></div>
+          <div className="header-left"><button className="icon-button mobile-menu" aria-label={copy.menu} onClick={() => setMobileSidebarOpen(true)}><Menu size={20} /></button><div className="breadcrumb"><span>{copy.workspace}</span><span className="breadcrumb-sep">/</span><strong>{activeView === "roulette" ? copy.roulette : setupOpen ? copy.newWorld : activeChat?.title ?? copy.chat}</strong></div></div>
           <div className="header-actions">
-            <label className="language-control ui-language-control"><Languages size={14} /><span className="sr-only">{copy.screenLanguage}</span><select aria-label={copy.screenLanguage} value={uiLanguage} onChange={event => setUiLanguage(event.target.value as ReplyLanguage)}>{(Object.keys(labels) as ReplyLanguage[]).map(language => <option key={language} value={language}>{labels[language]}</option>)}</select></label>
+            <label className="language-control ui-language-control"><Languages size={14} /><span className="sr-only">{copy.responseLanguage} / {copy.screenLanguage}</span><select aria-label={`${copy.screenLanguage} · ${copy.responseLanguage}`} value={uiLanguage} onChange={event => setUiLanguage(event.target.value as typeof uiLanguage)}>{(Object.keys(labels) as typeof uiLanguage[]).map(language => <option key={language} value={language}>{labels[language]}</option>)}</select></label>
           {activeChat && !setupOpen && <>
             <div className="level-control" title={involvementDescriptions[activeChat.involvement]}><span>{copy.helpLevel}</span><select aria-label={`${copy.helpLevel}: ${involvementDescriptions[activeChat.involvement]}`} value={activeChat.involvement} disabled={!!busyChatId} onChange={event => activeChanged(event.target.value as Involvement)}><option value="minimal">최소 개입</option><option value="detailed">세부 제안</option><option value="draft">초안 제안</option></select><ChevronDown className="level-chevron" size={13} /></div>
-            <label className="language-control"><Languages size={14} /><span className="sr-only">{copy.responseLanguage}</span><select aria-label={copy.responseLanguage} value={replyLanguage} onChange={event => setReplyLanguage(event.target.value as ReplyLanguage)}>{(Object.keys(replyLanguageLabels) as ReplyLanguage[]).map(language => <option key={language} value={language}>{replyLanguageLabels[language]}</option>)}</select></label>
+
           </>}
           </div>
         </header>
@@ -510,60 +511,60 @@ export default function Home() {
 
             <div className="message-scroll">
               <div className="message-column">
-                <div className="day-divider"><span>이 세계의 첫 페이지</span></div>
+                <div className="day-divider"><span>{copy.firstPage}</span></div>
                 {activeChat.messages.map(message => (
                   <article id={`world-message-${message.id}`} key={message.id} tabIndex={-1} className={`message-row ${message.role === "user" ? "user-row" : "assistant-row"} ${sourceFocusId === message.id ? "source-message-highlight" : ""}`}>
                     {message.role === "assistant" && <div className="assistant-avatar"><WorldseedMascot /></div>}
                     <div className={`message-content-wrap ${message.role === "user" ? "user-content-wrap" : ""}`}>
-                      <div className="message-meta"><span>{message.role === "user" ? "나" : "씨앗 도우미"}</span><time>{formatTime(message.createdAt)}</time></div>
+                      <div className="message-meta"><span>{message.role === "user" ? copy.you : copy.assistant}</span><time>{formatTime(message.createdAt)}</time></div>
                       <div className={`message-bubble ${message.role === "user" ? "user-bubble" : "assistant-bubble"}`}>
                         {message.role === "assistant" ? <div className="markdown-content"><Suspense fallback={<p>내용을 불러오는 중…</p>}><ReactMarkdown>{message.content}</ReactMarkdown></Suspense></div> : <p>{message.content}</p>}
                       </div>
-                      {message.role === "assistant" && <button className="message-copy" onClick={() => void copyMessage(message)}>{lastCopiedId === message.id ? <Check size={13} /> : <Copy size={13} />}{lastCopiedId === message.id ? "복사됨" : message.kind === "handoff" ? "프롬프트 복사" : "복사"}</button>}
+                      {message.role === "assistant" && <button className="message-copy" onClick={() => void copyMessage(message)}>{lastCopiedId === message.id ? <Check size={13} /> : <Copy size={13} />}{lastCopiedId === message.id ? copy.copied : message.kind === "handoff" ? copy.copyPrompt : copy.copy}</button>}
                     </div>
                   </article>
                 ))}
-                {isBusy && <article className="message-row assistant-row"><div className="assistant-avatar thinking-avatar"><WorldseedMascot /></div><div className="thinking-bubble"><span className="thinking-dots"><i /><i /><i /></span><span>작은 씨앗을 고르고 있어요</span></div></article>}
-                {activeChat.messages.length <= 1 && !isBusy && <div className="suggestion-area"><span className="suggestion-heading"><Sparkles size={14} /> 여기서 시작할 수 있어요</span><div className="suggestion-list">{QUICK_PROMPTS.map(prompt => <button key={prompt} className="suggestion-chip" onClick={() => void sendMessage(prompt)}>{prompt}<ArrowDown size={13} /></button>)}</div></div>}
+                {isBusy && <article className="message-row assistant-row"><div className="assistant-avatar thinking-avatar"><WorldseedMascot /></div><div className="thinking-bubble"><span className="thinking-dots"><i /><i /><i /></span><span>{copy.busy}</span></div></article>}
+                {activeChat.messages.length <= 1 && !isBusy && <div className="suggestion-area"><span className="suggestion-heading"><Sparkles size={14} />{copy.startHere}</span><div className="suggestion-list">{QUICK_PROMPTS[uiLanguage].map(prompt => <button key={prompt} className="suggestion-chip" onClick={() => void sendMessage(prompt)}>{prompt}<ArrowDown size={13} /></button>)}</div></div>}
                 <div ref={endOfMessages} />
               </div>
             </div>
 
-            <div className="composer-zone"><form className="composer" onSubmit={handleSubmit}><textarea value={draft} onChange={event => setDraft(event.target.value)} onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); void sendMessage(draft); } }} placeholder="막힌 지점이나 떠오른 소재를 적어주세요…" rows={1} disabled={isBusy} aria-label="메시지 입력"/><button className="send-button" type="submit" disabled={!draft.trim() || isBusy} aria-label="메시지 보내기">{isBusy ? <span className="send-spinner" /> : <Send size={17} />}</button></form><div className="composer-hint"><span><Sparkles size={12} /> 완성본 대신 작은 아이디어의 씨앗만 제안해요</span><span><kbd>Enter</kbd> 보내기 · <kbd>Shift + Enter</kbd> 줄 바꿈</span></div></div>
+            <div className="composer-zone"><form className="composer" onSubmit={handleSubmit}><textarea value={draft} onChange={event => setDraft(event.target.value)} onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); void sendMessage(draft); } }} placeholder={copy.draftPlaceholder} rows={1} disabled={isBusy} aria-label={copy.draftPlaceholder}/><button className="send-button" type="submit" disabled={!draft.trim() || isBusy} aria-label={copy.sendMessage}>{isBusy ? <span className="send-spinner" /> : <Send size={17} />}</button></form><div className="composer-hint"><span><Sparkles size={12} />{copy.aiSmallIdeas}</span><span><kbd>Enter</kbd> {copy.enterToSend} · <kbd>Shift + Enter</kbd> {copy.shiftEnter}</span></div></div>
           </div>
         ) : (
           <div className="no-chat-state"><div className="seed-emblem"><WorldseedMascot /></div><h1>다시 심을 세계를 골라주세요</h1><p>저장된 채팅을 열거나 새로운 세계관을 시작해 보세요.</p><button className="primary-button" onClick={() => { setSetupOpen(true); setActiveView("chat"); }}><Plus size={17} /> 새 세계관 채팅</button></div>
         )}
       </main>
       <aside className="tools-sidebar" inert={otherTabRestore} aria-hidden={otherTabRestore} aria-label="세계관 기능 칸">
-        <header className="tools-dock-titlebar"><span className="tools-dock-mark"><Sparkles size={14} /></span><div><strong>세계관 기능</strong><small>TOOL DESK</small></div></header>
+        <header className="tools-dock-titlebar"><span className="tools-dock-mark"><Sparkles size={14} /></span><div><strong>{copy.featureDesk}</strong><small>TOOL DESK</small></div></header>
         <nav className="tools-dock-list" aria-label="이 세계관의 기능">
           <button type="button" className="tools-dock-card tools-dock-guide-card" aria-label="세계관 기능 안내 보기" onClick={() => setFeatureGuideOpen(true)}>
-            <span className="tools-dock-icon"><HelpCircle size={17} /></span><span className="tools-dock-copy"><strong>기능 안내</strong><small>언제·어떻게 쓰는지 보기</small></span><ChevronDown size={13} className="tools-dock-arrow" />
+            <span className="tools-dock-icon"><HelpCircle size={17} /></span><span className="tools-dock-copy"><strong>기능 안내</strong><small>{copy.guideHint}</small></span><ChevronDown size={13} className="tools-dock-arrow" />
           </button>
           <button type="button" className={`tools-dock-card ${activeView === "roulette" ? "active" : ""}`} disabled={toolsUnavailable} aria-pressed={activeView === "roulette"} onClick={toggleRouletteView}>
             <span className="tools-dock-icon"><Dices size={17} /></span><span className="tools-dock-copy"><strong>{activeView === "roulette" ? "대화로 돌아가기" : "주제 돌림판"}</strong><small>{toolsUnavailable ? "채팅을 만든 뒤 이용할 수 있어요" : activeView === "roulette" ? "뽑은 주제를 대화로 가져가기" : "창작 소재를 모으고 하나 뽑기"}</small></span><ChevronDown size={13} className="tools-dock-arrow" />
           </button>
           <button type="button" className="tools-dock-card" disabled={toolsUnavailable} onClick={() => { if (!returnToChatView()) return; setShowLore(false); setShowMindmap(true); setProductionPlannerOpen(false); }}>
-            <span className="tools-dock-icon"><Network size={17} /></span><span className="tools-dock-copy"><strong>마인드맵</strong><small>{toolsUnavailable ? "채팅을 만든 뒤 이용할 수 있어요" : activeChat?.autoMindmap ? "설정 관계 보기" : "자동 갱신 꺼짐"}</small></span><ChevronDown size={13} className="tools-dock-arrow" />
+            <span className="tools-dock-icon"><Network size={17} /></span><span className="tools-dock-copy"><strong>{copy.mindmap}</strong><small>{toolsUnavailable ? "채팅을 만든 뒤 이용할 수 있어요" : activeChat?.autoMindmap ? "설정 관계 보기" : "자동 갱신 꺼짐"}</small></span><ChevronDown size={13} className="tools-dock-arrow" />
           </button>
           <button type="button" className="tools-dock-card" disabled={toolsUnavailable} onClick={() => { if (!returnToChatView()) return; setShowLore(false); setShowMindmap(false); setProductionPlannerOpen(false); setMapMakerOpen(true); }}>
-            <span className="tools-dock-icon"><MapIcon size={17} /></span><span className="tools-dock-copy"><strong>지도 제작</strong><small>장소 표시와 길 연결</small></span><ChevronDown size={13} className="tools-dock-arrow" />
+            <span className="tools-dock-icon"><MapIcon size={17} /></span><span className="tools-dock-copy"><strong>{copy.mapMaker}</strong><small>{copy.mapHint}</small></span><ChevronDown size={13} className="tools-dock-arrow" />
           </button>
           <button type="button" className="tools-dock-card" disabled={toolsUnavailable} aria-label="영상·만화 연출 계획 열기" onClick={() => { if (!returnToChatView()) return; setShowLore(false); setShowMindmap(false); setProductionPlannerOpen(true); }}>
-            <span className="tools-dock-icon"><Film size={17} /></span><span className="tools-dock-copy"><strong>연출 계획</strong><small>영상·만화 구성 메모</small></span><ChevronDown size={13} className="tools-dock-arrow" />
+            <span className="tools-dock-icon"><Film size={17} /></span><span className="tools-dock-copy"><strong>{copy.production}</strong><small>{copy.productionHint}</small></span><ChevronDown size={13} className="tools-dock-arrow" />
           </button>
           <button type="button" className="tools-dock-card" disabled={toolsUnavailable} onClick={() => { if (!returnToChatView()) return; setShowLore(false); setShowMindmap(false); setProductionPlannerOpen(false); setWorldSettingsOpen(true); }}>
-            <span className="tools-dock-icon"><Search size={17} /></span><span className="tools-dock-copy"><strong>설정 살펴보기</strong><small>미정·충돌·변경 기록</small></span><ChevronDown size={13} className="tools-dock-arrow" />
+            <span className="tools-dock-icon"><Search size={17} /></span><span className="tools-dock-copy"><strong>{copy.settings}</strong><small>{copy.settingsHint}</small></span><ChevronDown size={13} className="tools-dock-arrow" />
           </button>
           <button type="button" className={`tools-dock-card ${showLore ? "active" : ""}`} disabled={toolsUnavailable} aria-pressed={showLore} onClick={() => { if (!returnToChatView()) return; setShowMindmap(false); setProductionPlannerOpen(false); setShowLore(value => !value); }}>
-            <span className="tools-dock-icon"><BookOpen size={17} /></span><span className="tools-dock-copy"><strong>설정 노트</strong><small>기준 설정 확인</small></span><ChevronDown size={13} className="tools-dock-arrow" />
+            <span className="tools-dock-icon"><BookOpen size={17} /></span><span className="tools-dock-copy"><strong>{copy.lore}</strong><small>{copy.loreHint}</small></span><ChevronDown size={13} className="tools-dock-arrow" />
           </button>
           <button type="button" className="tools-dock-card" disabled={toolsUnavailable || !!busyChatId} onClick={() => { if (returnToChatView()) void sendMessage("정리해줘", "summary"); }}>
-            <span className="tools-dock-icon"><FileText size={17} /></span><span className="tools-dock-copy"><strong>세계관 정리</strong><small>기억장 기준 요약</small></span><ChevronDown size={13} className="tools-dock-arrow" />
+            <span className="tools-dock-icon"><FileText size={17} /></span><span className="tools-dock-copy"><strong>{copy.summary}</strong><small>{copy.summaryHint}</small></span><ChevronDown size={13} className="tools-dock-arrow" />
           </button>
           <button type="button" className="tools-dock-card" disabled={toolsUnavailable || !!busyChatId} onClick={() => { if (returnToChatView()) void sendMessage("이동용 프롬프트를 만들어줘", "handoff"); }}>
-            <span className="tools-dock-icon"><Copy size={16} /></span><span className="tools-dock-copy"><strong>이동용 프롬프트</strong><small>다른 AI에서 이어가기</small></span><ChevronDown size={13} className="tools-dock-arrow" />
+            <span className="tools-dock-icon"><Copy size={16} /></span><span className="tools-dock-copy"><strong>{copy.handoff}</strong><small>{copy.handoffHint}</small></span><ChevronDown size={13} className="tools-dock-arrow" />
           </button>
         </nav>
         <div className="tools-dock-future"><span className="tools-future-mark"><Plus size={14} /></span><div><strong>{toolsUnavailable ? "먼저 세계관 채팅을 만드세요" : "추가 기능 칸"}</strong><small>{toolsUnavailable ? "기능 안내는 지금 열 수 있어요." : "새 도구도 이쪽에 나란히 놓여요."}</small></div></div>

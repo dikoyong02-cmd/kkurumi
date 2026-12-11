@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { replyLanguageLabels, type ReplyLanguage } from "@shared/worldbuilding-language";
+import { appShellCopies, type AppShellCopy } from "./AppShellCopy";
 
 const UI_LANGUAGE_KEY = "kkurumi-ui-language";
 
@@ -24,27 +25,34 @@ const copies: Record<ReplyLanguage, UiCopy> = {
   zh: { appTagline: "创作的小小种子", workspace: "工作室", newWorld: "新世界观", newChat: "新世界观对话", helpLevel: "帮助程度", responseLanguage: "AI 回复语言", screenLanguage: "界面语言", chat: "对话", roulette: "主题转盘", backToChat: "返回对话", install: "安装应用" },
 };
 
-type LanguageContextValue = { uiLanguage: ReplyLanguage; setUiLanguage: (language: ReplyLanguage) => void; labels: typeof replyLanguageLabels; copy: UiCopy };
+type LanguageContextValue = { uiLanguage: ReplyLanguage; setUiLanguage: (language: ReplyLanguage) => void; labels: typeof replyLanguageLabels; copy: UiCopy & AppShellCopy };
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 function readLanguage(): ReplyLanguage {
   if (typeof window === "undefined") return "ko";
-  const stored = window.localStorage.getItem(UI_LANGUAGE_KEY);
-  return stored && stored in replyLanguageLabels ? stored as ReplyLanguage : "ko";
+  try {
+    const stored = window.localStorage.getItem(UI_LANGUAGE_KEY);
+    if (stored && stored in replyLanguageLabels) return stored as ReplyLanguage;
+  } catch { /* continue with browser locale */ }
+  const locale = window.navigator.language.toLowerCase();
+  if (locale.startsWith("en")) return "en";
+  if (locale.startsWith("ja")) return "ja";
+  if (locale.startsWith("zh")) return "zh";
+  return "ko";
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [uiLanguage, setUiLanguageState] = useState<ReplyLanguage>(readLanguage);
   const setUiLanguage = (language: ReplyLanguage) => {
     setUiLanguageState(language);
-    window.localStorage.setItem(UI_LANGUAGE_KEY, language);
+    try { window.localStorage.setItem(UI_LANGUAGE_KEY, language); } catch { /* selection remains active for this session */ }
   };
 
   useEffect(() => {
     document.documentElement.lang = uiLanguage;
   }, [uiLanguage]);
 
-  const value = useMemo(() => ({ uiLanguage, setUiLanguage, labels: replyLanguageLabels, copy: copies[uiLanguage] }), [uiLanguage]);
+  const value = useMemo(() => ({ uiLanguage, setUiLanguage, labels: replyLanguageLabels, copy: { ...copies[uiLanguage], ...appShellCopies[uiLanguage] } }), [uiLanguage]);
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
